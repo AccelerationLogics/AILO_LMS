@@ -17,3 +17,9 @@ Keep a list here of every module translated from the reference, with the referen
 | `apps/web/src/components/exam/attempt-engine.ts`, `exam-player-client.tsx`, `result-review-client.tsx` | `../../ref/frappe-lms/frontend/src/pages/QuizPage.vue`, `QuizSubmission.vue`; `frontend/src/components/Quiz.vue`; `lms/lms/doctype/lms_quiz/lms_quiz.py` | G3 |
 | `apps/web/src/components/exam/assignments-list-client.tsx`, `assignment-detail-client.tsx` | `../../ref/frappe-lms/frontend/src/pages/Assignments.vue`, `AssignmentSubmission.vue`; `frontend/src/components/Assignment.vue` | G3 |
 | `apps/web/src/components/exam/doubts-client.tsx` | `../../ref/frappe-lms/frontend/src/components/Discussions.vue`, `DiscussionReplies.vue` | G3 |
+| `apps/admin/src/components/courses/` | `../../ref/frappe-lms/frontend/src/pages/Courses/CourseEditor.vue`, `CourseForm.vue`, `LessonForm.vue`; `frontend/src/components/CourseOutline.vue` | G4 |
+| `apps/admin/src/components/batches/` | `../../ref/frappe-lms/frontend/src/pages/Batches/Batches.vue`, `BatchDetail.vue`, `BatchForm.vue` | G4 |
+| `apps/admin/src/components/exams/` | `../../ref/frappe-lms/frontend/src/pages/Quizzes.vue`, `Questions.vue`; `frontend/src/components/Quiz/QuestionDialog.vue` | G4 |
+| `apps/admin/src/components/evaluations/` | `../../ref/frappe-lms/frontend/src/pages/AssignmentSubmissions.vue`, `AssignmentSubmission.vue`; `frontend/src/components/Assignment.vue` | G4 |
+| `apps/admin/src/components/reports/` | `../../ref/frappe-lms/frontend/src/pages/Statistics.vue` | G4 |
+| `apps/admin/src/components/students/` | `../../ref/frappe-lms/frontend/src/pages/DataImport.vue` | G4 |

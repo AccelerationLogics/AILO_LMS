@@ -1,3 +1,4 @@
+import { PanelProvider } from '../../components/panel-context';
 import { AdminShellFrame } from '../admin-shell-frame';
 
 export default function AdminPanelLayout({
@@ -5,5 +6,9 @@ export default function AdminPanelLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>): React.JSX.Element {
-  return <AdminShellFrame role="admin">{children}</AdminShellFrame>;
+  return (
+    <AdminShellFrame role="admin">
+      <PanelProvider>{children}</PanelProvider>
+    </AdminShellFrame>
+  );
 }

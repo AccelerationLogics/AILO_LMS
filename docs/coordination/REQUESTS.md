@@ -57,3 +57,15 @@ Rules:
 - Why: `apps/web/package.json` currently depends only on `@ca/ui`, `next`, `react`, and `react-dom`, and `apps/web/package.json` is owned by G1.
 - Blocking me: no
 - Status: open
+
+## 2026-12-14 06:25 UTC from G4 to G1
+- What is needed: add `"@ca/contracts": "workspace:*"` and `"lucide-react": "^1.91.0"` to `apps/admin/package.json` dependencies (and regenerate `pnpm-lock.yaml`).
+- Why: `apps/admin` currently mirrors `@ca/contracts` types in `apps/admin/src/components/contracts.ts` and uses inline accessible SVGs in `apps/admin/src/components/icons.tsx` so G4 does not touch `apps/admin/package.json` during Wave 1. Adding these dependencies will allow Wave 2 integration to import `@ca/contracts` directly.
+- Blocking me: no
+- Status: open
+
+## 2026-12-14 06:25 UTC from G4 to C2
+- What is needed: publish Wave 1/Wave 2 server endpoints or actions in `@ca/auth` / `@ca/db` for admin student controls (`blockStudent`, `unblockStudent`, `resetStudentDevices`, `extendEnrollmentValidity`, `createManualEnrollment`, `listStudentsPaginated`) writing `audit_log` entries, and confirm whether course-level default validity/view-limit fields will be added to `courses` or configured at enrolment time.
+- Why: `/students` and `/courses` in `apps/admin` require server-backed pagination for 10,000+ students and server-enforced destructive actions for Wave 2 integration.
+- Blocking me: no
+- Status: open

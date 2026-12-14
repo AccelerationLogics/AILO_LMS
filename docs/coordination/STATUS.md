@@ -121,3 +121,11 @@ Milestones that others wait for:
 - Security note: browser timers, tab locks, autosave and schedule display are UX only. C4/C5 APIs must enforce schedule, attempts, scoring and Meet access server-side.
 - Blockers: backend interfaces and merged integration checks.
 - Needs from others: C4/C5 publish exam and integration interfaces.
+
+## 2026-12-14 G4 ADMIN UI CHECKPOINT MERGED
+- Branch and commit: `agent/g4-admin` @ `b7d6c48`.
+- Done: admin and faculty panel routes, course builder, batches, student management, exams, evaluations, support, reports and audit UI using mock data; Frappe mappings are in `docs/specs/admin-ui.md` and `docs/LICENCE_NOTES.md`.
+- Tests run and result: branch build, lint, typecheck and 14 admin tests passed; merged integration validation remains pending.
+- Security note: role guards and audit entries in client state are demonstrations. C2 authorization, C1 RLS and server audit writes are required before live use.
+- Blockers: backend interfaces and merged integration checks.
+- Needs from others: C2-C5 publish interfaces; G5 review merged flows.
