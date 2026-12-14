@@ -81,3 +81,24 @@ Milestones that others wait for:
 - Blockers: none for merge; integration verification is next.
 - Needs from others: G5 to merge `integration` into its worktree and run integration checks.
 - READY FOR MERGE `agent/g5-qa` @`834c0cf`
+
+
+## 2026-12-14T06:32:41Z G5 INTEGRATED QA UPDATE (CI FIXED, E2E GREEN, AUDIT RED)
+- Branch and commit: `agent/g5-qa` @`de27137`
+- Done:
+  - Merged `integration` (`61a9bf4`) into `agent/g5-qa` and updated `pnpm-lock.yaml` for `@ca/e2e` and `@ca/security`.
+  - Fixed `.github/workflows/ci.yml`: added `postgres:16-alpine` service + `CA_TEST_DATABASE_URL` to `quality` and `db-tests`, replaced missing `pnpm test:rls` with `pnpm --filter @ca/test-support test`, and added complete URL/DB/placeholder env vars for `e2e`.
+  - Hardened `tests/security/bundle-secret-scan.test.ts` to block `@ca/db/service`, `@ca/db/service-core`, and `@ca/db/worker` in UI/client files.
+  - Completed read-only review of C1 in `docs/reviews/C1-schema.md`, updated `docs/TEST_REPORT.md`, marked operator request `done` in `docs/coordination/REQUESTS.md`, and logged blocking audit/RLS follow-ups.
+- Tests run and result:
+  - `pnpm build`: **13/13** passed
+  - `pnpm lint`: **14/14** passed
+  - `pnpm typecheck`: **14/14** passed
+  - `pnpm --filter "!@ca/test-support" --filter "!@ca/e2e" test`: passed (`@ca/ui` 3/3, `@ca/web` 3/3, `@ca/admin` 2/2, `@ca/security` 3/3)
+  - `pnpm --filter @ca/e2e test`: **6/6** Playwright tests passed (`chromium-desktop` + `chromium-mobile`)
+  - `pnpm audit --audit-level=high`: **FAILED** (14 advisories: 10 moderate, 2 high via `apps/admin > next > postcss <=8.5.17`, 2 critical via `tests/support > vitest@^3.0.0 > tinypool <=2.1.1`)
+  - `@ca/test-support` RLS suite: **Not run** locally (Docker Desktop and local `postgresql-x64-18` service stopped)
+- Security note (if touching auth, payments, access or student data): Flagged `visible_announcements` missing `valid_until` check and missing `faculty` RLS test coverage in `docs/reviews/C1-schema.md`; flagged 2 critical (`tinypool`) and 2 high (`postcss`) advisories blocking CI `dependency-audit`.
+- Blockers: `pnpm audit --audit-level=high` fails until C1 bumps `vitest` in `tests/support/package.json` and G1 resolves `postcss` (`>=8.5.18`).
+- Needs from others (also add to REQUESTS.md): `C1` (bump `vitest` to `^5.1.2` + add `valid_until` check to `visible_announcements`); `G1` (override/upgrade `postcss >=8.5.18`).
+- READY FOR MERGE `agent/g5-qa` @`de27137`
