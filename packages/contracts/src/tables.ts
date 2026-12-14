@@ -1,4 +1,4 @@
-// Generated from supabase/migrations/0001_core.sql. Do not edit by hand.
+// Generated from ordered supabase/migrations/*.sql. Do not edit by hand.
 import { z } from 'zod';
 
 export const ProfilesRow = z.object({
@@ -8,6 +8,7 @@ export const ProfilesRow = z.object({
   email: z.string().nullable(),
   role: z.string(),
   created_at: z.iso.datetime({ offset: true }),
+  blocked_at: z.iso.datetime({ offset: true }).nullable(),
 });
 export type ProfilesRow = z.infer<typeof ProfilesRow>;
 
@@ -325,6 +326,7 @@ export const DevicesRow = z.object({
   fingerprint_hash: z.string(),
   last_seen_at: z.iso.datetime({ offset: true }),
   revoked_at: z.iso.datetime({ offset: true }).nullable(),
+  active_session_hash: z.string().nullable(),
 });
 export type DevicesRow = z.infer<typeof DevicesRow>;
 
@@ -398,6 +400,17 @@ export const AuditLogRow = z.object({
 });
 export type AuditLogRow = z.infer<typeof AuditLogRow>;
 
+export const PlaybackGrantsRow = z.object({
+  id: z.uuid(),
+  student_id: z.uuid(),
+  lesson_id: z.uuid(),
+  device_id: z.uuid(),
+  idempotency_key: z.string(),
+  issued_at: z.iso.datetime({ offset: true }),
+  expires_at: z.iso.datetime({ offset: true }),
+});
+export type PlaybackGrantsRow = z.infer<typeof PlaybackGrantsRow>;
+
 export const tableSchemas = {
   profiles: ProfilesRow,
   courses: CoursesRow,
@@ -439,6 +452,7 @@ export const tableSchemas = {
   referrals: ReferralsRow,
   leaderboard_entries: LeaderboardEntriesRow,
   audit_log: AuditLogRow,
+  playback_grants: PlaybackGrantsRow,
 } as const;
 export type TableName = keyof typeof tableSchemas;
 export type RowOf<T extends TableName> = z.infer<(typeof tableSchemas)[T]>;
