@@ -1,21 +1,27 @@
 # CA LMS Test Report
 
-> **Status:** Wave 0 skeleton initialized by G5. Sections below will be populated strictly from observed runs on `integration`.
+> **Status:** Wave 0 integrated QA pass run by **G5** in `wt/g5` (merged with `integration` @ `61a9bf4`). Recorded strictly from observed tool runs.
 
 ## 1. Latest Integration Run Summary
-- **Date (UTC):** Pending first Wave 0 merge (`G1` + `C1` + `G5`)
-- **Commit:** Pending
-- **CI Checks (`lint`, `typecheck`, `build`, `unit`, `gitleaks`, `pnpm audit`):** Not yet run on `integration`
-- **Overall Integration Status:** Pending
+- **Date (UTC):** 2026-12-14
+- **Branch / Base:** `agent/g5-qa` merged with `integration` (`61a9bf4`)
+- **Build (`pnpm build`):** **13/13 tasks passed** (`apps/web`, `apps/admin`, `apps/worker`, all 7 packages)
+- **Lint (`pnpm lint`):** **Passed** across all workspace projects
+- **Typecheck (`pnpm typecheck`):** **14/14 tasks passed** (includes `@ca/e2e` and `@ca/security`)
+- **Unit & Security Tests (`pnpm --filter "!@ca/test-support" --filter "!@ca/e2e" test`):** **Passed** (`@ca/ui` 3/3, `@ca/web` 3/3, `@ca/admin` 2/2, `@ca/security` 3/3)
+- **Playwright E2E (`pnpm --filter @ca/e2e test`):** **6/6 passed** in 56.6s (`chromium-desktop` + `chromium-mobile`)
+- **Dependency Audit (`pnpm audit --audit-level=high`):** **FAILED (Exit 1)** — 14 vulnerabilities (10 moderate, **2 high**, **2 critical**)
+- **Overall Integration Status:** **PARTIAL / RED ON AUDIT** (Playwright & code checks green; `pnpm audit` and local DB/RLS rerun blocked locally until Docker/Postgres and vulnerable dependency fixes land)
 
 ## 2. Database & RLS Matrix (`C1` + `G5`)
-- Migration apply from empty: Pending
-- RLS role coverage (`anon`, `student`, `other_student`, `faculty`, `admin`): Pending
+- **CI Workflow Fixed:** Updated `.github/workflows/ci.yml` so both `quality` and `db-tests` run `postgres:16-alpine` with `CA_TEST_DATABASE_URL`, and `db-tests` calls `pnpm --filter @ca/test-support test` (replacing missing `pnpm test:rls`).
+- **Local `@ca/test-support` Run:** Not executed in this G5 session (Docker Desktop and `postgresql-x64-18` service are stopped on host; C1 previously reported 6/6 RLS tests green against local PostgreSQL before merge).
+- **Read-Only Review:** See `docs/reviews/C1-schema.md` (flagged `visible_announcements` missing `valid_until` expiry check, missing `faculty` matrix tests, and faculty evaluation read gap).
 
 ## 3. End-to-End Flows (Playwright)
 | Flow | Spec | Status | Notes |
 |---|---|---|---|
-| Wave 0 shell smoke | `tests/e2e/smoke.spec.ts` | Pending merge | Verifies student/admin shell routes & auth stub redirect |
+| Wave 0 shell smoke | `tests/e2e/smoke.spec.ts` | **6/6 Passed** | Desktop Chrome + Pixel 7 mobile across `/`, `/courses`, `/exams`, `/support`, `/login`, admin `/`, and `/account/devices` auth stub redirect |
 | Signup & OTP login + 2-device block | Planned | Not started | Awaits C2 & G2 |
 | Razorpay checkout, duplicate webhook, failed payment | Planned | Not started | Awaits C3 & G2 |
 | Coupons (valid & expired) | Planned | Not started | Awaits C3 & G4 |
@@ -25,9 +31,11 @@
 | Faculty cross-batch isolation | Planned | Not started | Awaits C1 & G4 |
 
 ## 4. Security Verification (`tests/security`)
-- API 5-role access tests & IDOR checks: Scaffolded (`tests/security/access-matrix.scaffold.ts`)
-- Rate-limit checks (OTP, login, payments): Not started
-- Client bundle secret scan: Scaffolded (`tests/security/bundle-secret-scan.test.ts`)
+- Client bundle & UI-source secret scan (`tests/security/bundle-secret-scan.test.ts`): **3/3 Passed** (covers `SUPABASE_SERVICE_ROLE_KEY`, Razorpay, VdoCipher, VAPID, AI keys, and `@ca/db/{service,service-core,worker}`).
+- Dependency audit (`pnpm audit --audit-level=high`): **Failed**:
+  - **2 Critical:** `tests__support > vitest@^3.0.0 > tinypool <= 2.1.1` (prototype pollution to RCE; patched `>= 2.1.2`).
+  - **2 High:** `apps__admin > next > postcss <= 8.5.17` (path traversal / file read in sourceMappingURL; patched `>= 8.5.18`).
+- API 5-role access tests & IDOR checks: Scaffolded (`tests/security/access-matrix.scaffold.ts`).
 
 ## 5. Load & Spike Benchmarks (`tests/load`)
 - **2,000 concurrent browsing:** Skeleton (`tests/load/browsing-peak.k6.js`) — Not run

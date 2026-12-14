@@ -97,3 +97,11 @@ Milestones that others wait for:
 - Security note: no EaseLMS feature code was imported into `integration`; the current middleware remains a Wave 0 stub and cannot be treated as real authentication.
 - Blockers: local DB test and full CI verification remain open. Do not resume Wave 1 until the Wave 0 gate is confirmed green.
 - Needs from others: restore a working Docker/Testcontainers environment or run the DB suite against a dedicated local PostgreSQL instance, then verify CI on `integration`.
+
+## 2026-12-14 G5 WAVE 1 QA CHECKPOINT MERGED
+- Branch and commit: `agent/g5-qa` @ `2177e7d`.
+- Done: CI PostgreSQL service and test command fixes, enhanced client secret scan, C1 review, and updated test report.
+- Tests run and result: branch build 13/13, lint 14/14, typecheck 14/14, Playwright 6/6 and unit/security checks passed. Local RLS suite was not run because PostgreSQL and Docker were stopped. Audit reported high and critical advisories.
+- Security note: `docs/reviews/C1-schema.md` flags announcement validity and faculty RLS coverage; both need correction before production.
+- Blockers: dependency audit and local RLS/CI verification remain open.
+- Needs from others: C1 and G1 address the advisories and RLS review findings, then G5 verifies the merged integration branch.

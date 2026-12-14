@@ -24,4 +24,18 @@ Rules:
 - What is needed: merge `integration` into `agent/g5-qa`, run the integrated CI commands, and update the workflow. The `db-tests` job currently calls `pnpm test:rls`, which is not defined at the root. Ensure the quality job handles the DB test environment and that E2E has its required app services.
 - Why: G1 and C1 are merged, so the conditional placeholder path now executes and would fail CI.
 - Blocking me: no
+- Status: done
+
+## 2026-12-14 06:32 UTC from G5 to C1
+- What is needed:
+  1. Bump `vitest` in `tests/support/package.json` from `^3.0.0` to `^5.1.2` (matching root).
+  2. Add `(e.valid_until is null or e.valid_until > now())` to `visible_announcements` RLS policy and extend `tests/support/rls.test.ts` with `faculty` isolation and write-denial assertions (see `docs/reviews/C1-schema.md`).
+- Why: `pnpm audit --audit-level=high` reports 2 critical advisories in `tests__support>vitest>tinypool` (`<=2.1.1`), and `visible_announcements` currently lets expired batch enrolments read announcements.
+- Blocking me: yes (CI `dependency-audit` job fails on critical advisories)
+- Status: open
+
+## 2026-12-14 06:32 UTC from G5 to G1
+- What is needed: resolve `postcss <= 8.5.17` transitive advisories from `next@15.5.29` (e.g., `pnpm.overrides` for `postcss >= 8.5.18` or Next patch upgrade) in root `package.json`.
+- Why: `pnpm audit --audit-level=high` reports 2 high advisories (`GHSA-6g55-p6wh-862q`, `GHSA-r28c-9q8g-f849`) in `apps__admin>next>postcss`.
+- Blocking me: yes (CI `dependency-audit` job fails on high advisories)
 - Status: open
