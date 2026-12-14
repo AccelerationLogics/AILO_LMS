@@ -137,3 +137,19 @@ Milestones that others wait for:
 - Security note: merged student/admin UI uses mock state; no client check or computed price is production authorization.
 - Blockers: C2-C5 server interfaces, PostgreSQL verification, expanded G5 flow and access tests.
 - Needs from others: Antigravity G2-G5 follow the handoff and replace mocks once backend interfaces are published.
+
+
+## 2026-12-14T13:05:46Z G5 HANDOFF STEP 1 COMPLETE — BLOCKED ON C2-C5 INTERFACES
+- Branch and commit: `agent/g5-qa` @`fad1b64`
+- Done:
+  - Merged `integration` (`9e6a2b3`) into `wt/g5` and ran the RLS suite against a fresh ephemeral local PostgreSQL 18 instance via `CA_TEST_DATABASE_URL` (`0001_core.sql` + `0002_announcements_enrolment_expiry.sql`).
+  - Extended `tests/support/rls.test.ts` with `faculty` assigned-batch isolation, `live_classes.meet_url` `[starts_at - 15m, ends_at]` window, `revoked_at` revocation, and `anon`/`student`/`faculty` write-denial checks across `pg_policies` and live SQL writes.
+  - Updated `docs/reviews/C1-schema.md` and `docs/TEST_REPORT.md` with exact observed results.
+- Tests run and result:
+  - `pnpm --filter "!@ca/e2e" test` (with `CA_TEST_DATABASE_URL`): `@ca/test-support` **11/11** passed; `@ca/web` **45/45**; `@ca/admin` **14/14**; `@ca/ui` **3/3**; `@ca/security` **3/3**; remaining packages `--passWithNoTests`.
+  - `pnpm lint` (14/14), `pnpm typecheck` (14/14), `pnpm --filter @ca/e2e test` (**6/6**), `pnpm format:check` (passed), `pnpm audit --audit-level=high` (exit 0; 5 moderate remain).
+  - Note: `pnpm build` (10/10) passed immediately prior to the test-only edit in `tests/support/rls.test.ts`.
+- Security note (if touching auth, payments, access or student data): Verified all 40 `public` tables have RLS enabled with `admin_all` as the sole write policy, and confirmed `0002_announcements_enrolment_expiry.sql` blocks expired batch announcement reads. `faculty` still has 0 direct RLS read rows on `questions`, `submissions`, `evaluations`, and `orders` in v0, so C4/G4 must serve faculty grading via verified server endpoints or additive RLS.
+- Blockers: Steps 2-5 and the `ANTIGRAVITY_HANDOFF.md` release gate are blocked because `C2`-`C5` server packages (`packages/{auth,payments,assessment,integrations}` are Wave 0 stubs) and `/api/*` routes do not exist on `integration` yet (`C2` spec only; `C3`-`C5` not started), and `G1` open requests (`@ca/contracts` in `apps/web` and `apps/admin`) remain open.
+- Needs from others (also add to REQUESTS.md): `C1` additions (`devices.active_session_hash`, `playback_grants`), `C2`-`C5` server interface implementations & API routes, and `G1` app dependency additions (or explicit operator sign-off to cross ownership).
+- READY FOR MERGE `agent/g5-qa` @`fad1b64`
