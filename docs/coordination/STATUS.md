@@ -161,3 +161,11 @@ Milestones that others wait for:
 - Security note: browser price input is ignored; coupon usage at quote time is not a reservation. No enrolment is granted by this function.
 - Blockers: Razorpay order, verified/idempotent webhook, transactional coupon/enrolment writes, refunds and invoices are not implemented.
 - Needs from others: G2 keeps checkout mock until the server endpoints and signed invoice flow exist; G5 tests webhook replay and tampering when available.
+
+## 2026-12-14 C4 GRADING CHECKPOINT
+- Branch: `agent/c4-assessment`.
+- Done: added trusted-key exact-set MCQ grading, negative marks, zero-floor score, and forged answer rejection in `@ca/assessment`. Wrote assessment spec and package limitations.
+- Tests run and result: 4 grading tests, package typecheck, lint and build passed.
+- Security note: answer keys belong in the worker; this function never authenticates an attempt or publishes correct options.
+- Blockers: attempt scheduling, ownership, autosave, idempotent submit, worker queue, persistence, descriptive answers and leaderboard are not implemented.
+- Needs from others: G3 keeps mock exam data until the server attempt/result interfaces exist; G5 tests access and duplicate submit when available.
