@@ -1,5 +1,9 @@
-/**
- * Wave 0 placeholder for @ca/payments.
- * Owned by C3 (Razorpay orders, webhooks, coupons, GST invoices).
- */
-export const PAYMENTS_PACKAGE_VERSION = '0.0.0-shell';
+export { quoteOrder } from './quote.js';
+export type {
+  Coupon,
+  OrderQuote,
+  PaymentRepository,
+  Product,
+  QuoteRequest,
+  TaxConfig,
+} from './quote.js';

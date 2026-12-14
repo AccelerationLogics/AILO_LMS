@@ -153,3 +153,11 @@ Milestones that others wait for:
 - Security note: the caller must derive user identity from a verified Supabase session; the package never accepts a client-supplied course ID for lesson/quiz authorization. The existing middleware remains a stub.
 - Blockers: C1 device-session, playback-grant and blocked-account data requests; OTP and provider adapters remain unimplemented.
 - Needs from others: C1 add the requested schema/contract fields; G2/G4 wait for verified server endpoints before removing mocks.
+
+## 2026-12-14 C3 ORDER QUOTE CHECKPOINT
+- Branch: `agent/c3-payments`.
+- Done: implemented server-sourced integer-paise `quoteOrder` for course/batch, coupon checks, configurable GST, and CGST/SGST or IGST split. Wrote `docs/specs/payments.md` and package limitations.
+- Tests run and result: 4 payment quote tests, package typecheck, lint and build passed.
+- Security note: browser price input is ignored; coupon usage at quote time is not a reservation. No enrolment is granted by this function.
+- Blockers: Razorpay order, verified/idempotent webhook, transactional coupon/enrolment writes, refunds and invoices are not implemented.
+- Needs from others: G2 keeps checkout mock until the server endpoints and signed invoice flow exist; G5 tests webhook replay and tampering when available.

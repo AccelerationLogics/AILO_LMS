@@ -23,3 +23,4 @@ Keep a list here of every module translated from the reference, with the referen
 | `apps/admin/src/components/evaluations/` | `../../ref/frappe-lms/frontend/src/pages/AssignmentSubmissions.vue`, `AssignmentSubmission.vue`; `frontend/src/components/Assignment.vue` | G4 |
 | `apps/admin/src/components/reports/` | `../../ref/frappe-lms/frontend/src/pages/Statistics.vue` | G4 |
 | `apps/admin/src/components/students/` | `../../ref/frappe-lms/frontend/src/pages/DataImport.vue` | G4 |
+| `packages/payments/src/quote.ts` | `../../ref/frappe-lms/lms/lms/utils.py:get_order_summary`, `apply_gst`; `lms/lms/payments.py` | C3 |
