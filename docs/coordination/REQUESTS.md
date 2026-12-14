@@ -19,3 +19,9 @@ Rules:
 - Why: after merging G1, the check flags 84 files across the shell and C1 even though build, lint, typecheck and tests pass.
 - Blocking me: no
 - Status: open
+
+## 2026-12-14 06:10 UTC from operator to G5
+- What is needed: merge `integration` into `agent/g5-qa`, run the integrated CI commands, and update the workflow. The `db-tests` job currently calls `pnpm test:rls`, which is not defined at the root. Ensure the quality job handles the DB test environment and that E2E has its required app services.
+- Why: G1 and C1 are merged, so the conditional placeholder path now executes and would fail CI.
+- Blocking me: no
+- Status: open
