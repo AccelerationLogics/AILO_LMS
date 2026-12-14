@@ -145,3 +145,11 @@ Milestones that others wait for:
 - Security note: the Wave 0 cookie-presence middleware is not authentication.
 - Blockers: C1 device-session and playback-grant schema request remains open.
 - Needs from others: C1 review `REQUESTS.md`; G2/G4 wait for a real `@ca/auth` interface.
+
+## 2026-12-14 C2 ACCESS DECISION CHECKPOINT
+- Branch: `agent/c2-auth`.
+- Done: implemented the Frappe-derived `checkAccess` domain interface with trusted repository reads, stored lesson/quiz course lookup, expiry/revocation, preview rules, faculty assignment and blocked-account decisions. Published limitations in `packages/auth/README.md`.
+- Tests run and result: auth package unit tests, typecheck, lint and build passed. This is an access decision checkpoint, not the complete C2 v1 interface.
+- Security note: the caller must derive user identity from a verified Supabase session; the package never accepts a client-supplied course ID for lesson/quiz authorization. The existing middleware remains a stub.
+- Blockers: C1 device-session, playback-grant and blocked-account data requests; OTP and provider adapters remain unimplemented.
+- Needs from others: C1 add the requested schema/contract fields; G2/G4 wait for verified server endpoints before removing mocks.

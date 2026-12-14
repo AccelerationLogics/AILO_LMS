@@ -1,5 +1,7 @@
 # Auth and access v1 specification
 
+Implementation checkpoint: `packages/auth/src/access.ts` now exports a tested, repository-backed `checkAccess` decision for course, batch, lesson, quiz, notes, playback, and progress. It derives lesson and quiz ownership from stored records and checks enrolment expiry/revocation. This does not yet authenticate a session or implement OTP, device limits, signed resources, or playback grants.
+
 ## Frappe behaviour to port
 
 Frappe LMS `lms/lms/permissions.py` allows published course metadata, limits private course content to members or authors, and keeps progress and watch records scoped to their learner. `course_lesson.py:save_progress` resolves the lesson's stored course before checking membership and rejects a mismatched client course ID. We keep those rules. Our `valid_until`, device and view-limit checks are stricter additions. Student lesson reads depend on C1 RLS; the API must repeat authorization before issuing a signed resource or playback token.
