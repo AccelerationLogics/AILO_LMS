@@ -50,3 +50,10 @@ Rules:
 - Why: G2 mirrored `@ca/contracts` row/API types inside `apps/web/src/components/learn/contracts.ts` and used inline accessible SVGs in `apps/web/src/components/learn/icons.tsx` during Wave 1 because `apps/web/package.json` currently depends only on `@ca/ui`, `next`, `react`, and `react-dom`. Adding `@ca/contracts` and `lucide-react` enables direct contract imports and shared icons in Wave 2.
 - Blocking me: no
 - Status: open
+
+## 2026-12-14 06:35 UTC from G3 to G1
+
+- What is needed: add `@ca/contracts` (`workspace:*`) and `lucide-react` to `apps/web/package.json` dependencies so Wave 2 can import shared zod contracts directly instead of the local `apps/web/src/components/exam/contracts.ts` mirror and share `@ca/ui` icons cleanly.
+- Why: `apps/web/package.json` currently depends only on `@ca/ui`, `next`, `react`, and `react-dom`, and `apps/web/package.json` is owned by G1.
+- Blocking me: no
+- Status: open

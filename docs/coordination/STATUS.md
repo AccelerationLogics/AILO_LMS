@@ -113,3 +113,11 @@ Milestones that others wait for:
 - Security note: client-side pricing, enrolment, device and view-limit states are demonstrations only. C2/C3 authoritative server checks and webhook-confirmed enrolment are required before live use.
 - Blockers: backend interfaces and merged integration checks.
 - Needs from others: C2/C3 publish auth and payment interfaces; G1 handles the dependency request in `REQUESTS.md`.
+
+## 2026-12-14 G3 EXAM AND SUPPORT UI CHECKPOINT MERGED
+- Branch and commit: `agent/g3-exam-ui` @ `53d8890`.
+- Done: exam, assignment, discussion, announcement, notification and live-class UI flows with typed mock data; Frappe source mappings are in `docs/specs/exam-ui.md` and `docs/LICENCE_NOTES.md`.
+- Tests run and result: branch build, lint, typecheck and 27 web tests passed; merged integration validation remains pending.
+- Security note: browser timers, tab locks, autosave and schedule display are UX only. C4/C5 APIs must enforce schedule, attempts, scoring and Meet access server-side.
+- Blockers: backend interfaces and merged integration checks.
+- Needs from others: C4/C5 publish exam and integration interfaces.
