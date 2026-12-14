@@ -1,0 +1,15 @@
+{
+  "name": "@ca/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./browser": "./src/browser.ts",
+    "./server": "./src/server.ts",
+    "./service": "./src/service.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "@ca/contracts": "workspace:*", "@supabase/supabase-js": "^2.0.0", "server-only": "^0.0.1" },
+  "devDependencies": { "typescript": "^5.0.0" }
+}
