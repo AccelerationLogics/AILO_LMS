@@ -81,3 +81,26 @@ Milestones that others wait for:
 - Blockers: none for merge; integration verification is next.
 - Needs from others: G5 to merge `integration` into its worktree and run integration checks.
 - READY FOR MERGE `agent/g5-qa` @`834c0cf`
+
+## 2026-12-14 06:52 UTC G2 WAVE 1 LEARN UI
+- Branch and commit: `agent/g2-learn-ui` @ `98f2bb1`
+- Done:
+  - Spec (`docs/specs/learn-ui.md`) with full 9-screen list, state matrix (`loading`, `empty`, `error`, `expired_enrolment`, `device_limit_hit`, `view_limit_hit`), and exact `@ca/contracts` field mapping.
+  - Shared `(learn)/layout.tsx` + `LearnShellFrame` using `@ca/ui` `SidebarShell` and responsive learning sub-nav bar.
+  - Interactive Wave 1 screens backed by typed mock data mirroring `@ca/contracts` (`contracts.ts`, `mock-data.ts`, `messages.ts`): `/dashboard`, `/courses`, `/courses/[courseId]`, `/courses/[courseId]/lessons/[lessonId]`, `/my-courses`, `/checkout`, `/invoices`, `/profile`, `/devices`.
+  - Protected lesson player (`DrmPlayer`) with VdoCipher placeholder, fullscreen-contained tamper-resistant moving watermark (`name` + `phone`), `WatchEventBatcher` queue, expiring signed-URL PDF notes viewer, per-lecture view-limit counter, and default-off feature-flagged AI summary/notes tabs.
+  - Integer-paise INR formatting, coupon evaluation, CGST/SGST vs IGST checkout breakdown, optional GSTIN validation, Razorpay test checkout simulation, and sequential FY GST invoice download states.
+  - Appended Frappe reference attributions to `docs/LICENCE_NOTES.md` and G2->G1 dependency request (`@ca/contracts`, `lucide-react` in `apps/web/package.json`) to `docs/coordination/REQUESTS.md`.
+- Tests run and result:
+  - `pnpm build`: 10/10 tasks passed (all 14 `@ca/web` routes compiled)
+  - `pnpm lint`: 14/14 tasks passed
+  - `pnpm typecheck`: 14/14 tasks passed
+  - `pnpm --filter @ca/web test`: 5/5 test files, 21/21 tests passed (`pricing.test.ts` 5/5, `watermark.test.ts` 4/4, `watch-events.test.ts` 3/3, `access-gating.test.ts` 6/6, `middleware.test.ts` 3/3)
+  - `pnpm --filter @ca/security test`: 1/1 test file, 3/3 tests passed (`bundle-secret-scan.test.ts`)
+- Security note (what could go wrong — auth, payments, access, student data):
+  - Wave 1 checkout totals, coupon discounts, enrolment checks, view-limit counters, and device-limit checks run against client mock data; Wave 2 MUST replace all mock computations with authoritative C2 (`@ca/auth`) and C3 (`@ca/payments`) server endpoints and webhook-verified enrolments so client state cannot be spoofed for pricing, view counts, or expiry.
+  - Client-side DOM watermark `MutationObserver` deters casual DevTools hiding but cannot stop OS-level screen recording; server-issued VdoCipher OTPs (C2) and short-lived signed URLs for notes/invoices remain mandatory in Wave 2.
+  - Only student `name`, verified `phone`, `email`, billing address, and optional `buyer_gstin` appear in UI forms; no card/UPI secrets or service keys exist in client bundles (verified by `bundle-secret-scan.test.ts`).
+- Blockers: none
+- Needs from others: G1 to add `@ca/contracts` and `lucide-react` to `apps/web/package.json` (logged in `REQUESTS.md`, non-blocking); C2/C3/C1 APIs in Wave 2 to swap out `mock-data.ts`.
+- READY FOR MERGE agent/g2-learn-ui @98f2bb1
