@@ -169,3 +169,11 @@ Milestones that others wait for:
 - Security note: answer keys belong in the worker; this function never authenticates an attempt or publishes correct options.
 - Blockers: attempt scheduling, ownership, autosave, idempotent submit, worker queue, persistence, descriptive answers and leaderboard are not implemented.
 - Needs from others: G3 keeps mock exam data until the server attempt/result interfaces exist; G5 tests access and duplicate submit when available.
+
+## 2026-12-14 C5 LIVE CLASS ACCESS CHECKPOINT
+- Branch: `agent/c5-integrations`.
+- Done: added tested batch-enrolment and time-window Meet link decision in `@ca/integrations`; wrote spec and package limitations.
+- Tests run and result: 4 live-class tests, package typecheck, lint and build passed.
+- Security note: actor identity/role must come from a verified session. The link is not exposed to an unenrolled or expired student.
+- Blockers: live-class routes and persistence, notifications, providers, retries, referrals and AI are not implemented.
+- Needs from others: G3/G4 keep mock class/support data until server routes exist; G5 verify the matching RLS policy in PostgreSQL.

@@ -25,3 +25,4 @@ Keep a list here of every module translated from the reference, with the referen
 | `apps/admin/src/components/students/` | `../../ref/frappe-lms/frontend/src/pages/DataImport.vue` | G4 |
 | `packages/payments/src/quote.ts` | `../../ref/frappe-lms/lms/lms/utils.py:get_order_summary`, `apply_gst`; `lms/lms/payments.py` | C3 |
 | `packages/assessment/src/grading.ts` | `../../ref/frappe-lms/lms/lms/doctype/lms_quiz/lms_quiz.py:process_results`, `verify_answer`; `lms/lms/doctype/lms_quiz_submission/lms_quiz_submission.py:validate_marks` | C4 |
+| `packages/integrations/src/live-class.ts` | `../../ref/frappe-lms/lms/lms/doctype/lms_live_class/` and its batch access behaviour | C5 |
