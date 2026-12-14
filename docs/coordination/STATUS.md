@@ -36,10 +36,30 @@ Milestones that others wait for:
 
 ---
 
+
+## 2026-12-14T05:57:18Z G1 SHELL READY
+- Branch and commit: `agent/g1-shell` @`ffe0f26`
+- Done:
+  - Monorepo root configuration (`package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.env.example`)
+  - Shared UI kit and single-file branding theme config (`packages/ui/src/theme/brand.config.ts`, `tailwind.preset.ts`, `styles/globals.css`, `Button`, `Card`, `Badge`, `BrandLogo`, `EmptyState`, `SidebarShell`)
+  - Empty-but-valid workspace stubs (`apps/worker`, `packages/{contracts,db,auth,payments,assessment,integrations}`)
+  - `apps/web` student portal shell (root layout, responsive layout, `(auth)/login`, `(learn)/courses`, `(exam)/exams`, `(support)/support` placeholder routes, centralized `src/messages/en.ts`, `src/middleware.ts` `checkAccessStub` with Wave 1 TODO for `@ca/auth`)
+  - `apps/admin` admin/faculty shell (root layout, `(panel)` layout & overview page, role-aware `getPanelNavItems` placeholder, centralized `src/messages/en.ts`)
+- Tests run and result:
+  - `pnpm build`: 10/10 tasks passed (`apps/web`, `apps/admin`, `apps/worker`, all 7 packages)
+  - `pnpm lint`: 11/11 tasks passed (strict ESLint, no `any`, no `@ts-ignore`)
+  - `pnpm typecheck`: 11/11 tasks passed (`tsc --noEmit`)
+  - `pnpm test`: 11/11 tasks passed (`@ca/ui`: 3/3 passed; `@ca/admin`: 2/2 passed; `@ca/web`: 3/3 passed; 7 empty packages `--passWithNoTests`)
+  - `pnpm format:check`: passed
+- Security note (if touching auth, payments, access or student data): `apps/web/src/middleware.ts` currently uses `checkAccessStub` (temporary Wave 0 stub redirecting `/account/*` and `/api/private/*` when `ca_session` cookie is absent). Must be replaced by `checkAccess` from `@ca/auth` once C2 publishes `INTERFACE @ca/auth v1`.
+- Blockers: none
+- Needs from others (also add to REQUESTS.md): C2 to publish `INTERFACE @ca/auth v1` (`checkAccess`) in Wave 1.
+- READY FOR MERGE `agent/g1-shell` @`ffe0f26`
+
 ## 2026-12-14 05:54 UTC C1 CONTRACTS v0 FROZEN
 - Branch and commit: `agent/c1-schema` @ `3aad5d4`
-- Done: 40-table initial migration with RLS; row and API zod contracts; browser, server and service DB clients; test harness; demo seed; schema mapping.
-- Tests run and result: migration applied to empty PostgreSQL 18; 6/6 RLS tests passed on a fresh local database; `@ca/contracts` and `@ca/db` TypeScript checks passed (DB package checked in a temporary workspace). Docker Testcontainers timed out on image startup; local PostgreSQL was used for the passing run.
-- Security note: student isolation, expiry, correct-answer rows and cross-batch Meet/announcement visibility were tested. Direct non-admin writes remain closed; C2–C5 must authorize server-side service calls. Full table/role RLS matrix is Wave 1 work.
-- Blockers: G1 shell has not been merged, so root `pnpm lint && pnpm typecheck && pnpm test` cannot run here yet. Hold READY FOR MERGE until that gate runs.
-- Needs from others: operator to merge G1 shell first, then allow C1 to run the root gate and request merge.
+- Done: 40-table migration with RLS; row and API zod contracts; browser, server and service DB clients; test harness; demo seed; schema mapping.
+- Tests run and result: migration applied to empty PostgreSQL 18; 6/6 RLS tests passed on a fresh local database; `@ca/contracts` and `@ca/db` TypeScript checks passed. Docker Testcontainers timed out on image startup; local PostgreSQL was used for the passing run.
+- Security note: student isolation, expiry, correct-answer rows and cross-batch Meet/announcement visibility were tested. Direct non-admin writes remain closed; C2-C5 must authorize server-side service calls. Full table/role RLS matrix is Wave 1 work.
+- Blockers: full root checks pending after merging G1 shell into this branch.
+- Needs from others: none.
