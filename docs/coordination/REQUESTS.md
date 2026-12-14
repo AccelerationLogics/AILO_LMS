@@ -69,3 +69,15 @@ Rules:
 - Why: `/students` and `/courses` in `apps/admin` require server-backed pagination for 10,000+ students and server-enforced destructive actions for Wave 2 integration.
 - Blocking me: no
 - Status: open
+
+## 2026-12-14 06:16 UTC from C2 to C1
+- What is needed: an additive `devices.active_session_hash` (or a dedicated device sessions table with one active session per device) and a `playback_grants` table keyed by student, lesson and idempotency key, with issued_at and an index for counting views. Add RLS and contracts for both.
+- Why: C2 must enforce one session per device, a two-device limit under concurrent login, and per-lecture view limits without trusting browser counters or double-counting retries. `watch_events` records viewing activity but is not a reliable token-issuance count.
+- Blocking me: no for the interface and pure tests; yes for persistent device and playback endpoints.
+- Status: open
+
+## 2026-12-14 from C2 to C1
+- What is needed: an additive `profiles.blocked_at` (or equivalent account block record) with contracts and RLS. Admin block/unblock must write `audit_log`.
+- Why: C2's access decision checks a blocked account, and G4's student controls need a persistent server-side state. The current `profiles` table has no block field.
+- Blocking me: no for the pure access interface; yes for persistent admin block/unblock endpoints.
+- Status: open
