@@ -72,3 +72,12 @@ Milestones that others wait for:
 - Blockers: none for merge. `pnpm format:check` reports CRLF formatting across G1 and C1 files on this Windows checkout; it is outside the required merge gate.
 - Needs from others: G1 to resolve the checkout-wide formatting rule; G5 to extend the RLS role matrix in Wave 1.
 - READY FOR MERGE `agent/c1-schema` @`bc30fa4`
+
+## 2026-12-14 05:57 UTC G5 WAVE 0 QA SCAFFOLDING
+- Branch and commit: `agent/g5-qa` @ `834c0cf`
+- Done: CI workflow, Playwright smoke test scaffolding, k6 load scripts, security test scaffolding, and test report templates.
+- Tests run and result: client-bundle secret scan 3/3 passed. Full Playwright E2E was deferred until the shell and schema were merged.
+- Security note: secret scan and five-role access matrix scaffold added.
+- Blockers: none for merge; integration verification is next.
+- Needs from others: G5 to merge `integration` into its worktree and run integration checks.
+- READY FOR MERGE `agent/g5-qa` @`834c0cf`
