@@ -23,14 +23,14 @@ Milestones that others wait for:
 |---|---|---|---|---|
 | C1 schema | 0 | merged | agent/c1-schema | |
 | G1 shell | 0 | merged | agent/g1-shell | |
-| G5 qa | 0 | Wave 0 merged; Wave 1 QA in progress | agent/g5-qa | |
-| C2 auth | 1 | spec in progress | agent/c2-auth | |
+| G5 qa | 1 | QA checkpoint merged; DB and flow tests pending | agent/g5-qa | PostgreSQL |
+| C2 auth | 1 | spec checkpoint; server implementation pending | agent/c2-auth | C1 schema additions |
 | C3 payments | 1 | not started | agent/c3-payments | |
 | C4 assessment | 1 | not started | agent/c4-assessment | |
 | C5 integrations | 1 | not started | agent/c5-integrations | |
-| G2 learn-ui | 1 | in progress | agent/g2-learn-ui | |
-| G3 exam-ui | 1 | in progress | agent/g3-exam-ui | |
-| G4 admin | 1 | in progress | agent/g4-admin | |
+| G2 learn-ui | 1 | mock UI merged; server wiring pending | agent/g2-learn-ui | C2/C3 interfaces |
+| G3 exam-ui | 1 | mock UI merged; server wiring pending | agent/g3-exam-ui | C4/C5 interfaces |
+| G4 admin | 1 | mock UI merged; server wiring pending | agent/g4-admin | C2-C5 interfaces |
 
 (The operator updates the board. Agents append entries below.)
 
@@ -90,10 +90,58 @@ Milestones that others wait for:
 - Blockers: none for existing branch work. Agents should keep their current edits, then merge `integration` after committing a coherent checkpoint.
 - Needs from others: G2-G4 and C2-C5 compare current work with the EaseLMS anchors before adding more feature code; G5 reviews adapted routes.
 
-## 2026-12-14 06:50 UTC C2 SOURCE ORDER SYNC
-- Branch: `agent/c2-auth`; earlier auth specification and additive schema request committed at `11ecbce`.
-- Done: merged the operator's EaseLMS-first plan into C2 and revised `docs/specs/auth.md` to start from EaseLMS auth, enrolment, and progress code. Frappe is a behaviour reference for missing access rules.
-- Tests run and result: documentation-only update; `git diff --check` before merge commit.
-- Security note: do not carry over EaseLMS service-role progress bypasses or URL-driven resource downloads without ownership checks.
-- Blockers: persistent device sessions and playback grants need C1's additive schema request in `REQUESTS.md`.
-- Needs from others: C1 to review the additive schema request; G2-G4 to align current UI work with the source order.
+## 2026-12-14 07:37 UTC OPERATOR DECISION CORRECTION AND WAVE 0 CHECK
+- Branch: `integration`.
+- Done: owner superseded the EaseLMS-first addendum. Frappe LMS is the only behaviour source; EaseLMS is optional reading for Next.js and Supabase patterns and its code must not be imported. Restored the Frappe-first master plan and briefs, removed the addendum, and paused Wave 1 activity pending Wave 0 validation. G1, C1, and G5 were already merged into `integration` before this correction.
+- Tests run and result: `pnpm build`, `pnpm lint`, and `pnpm typecheck` passed. `pnpm test` failed locally: the PostgreSQL testcontainer could not start and the RLS setup hook timed out; the bundle secret scan passed after its timeout was raised. G5 CI's DB job was fixed to invoke the existing `@ca/test-support` test script.
+- Security note: no EaseLMS feature code was imported into `integration`; the current middleware remains a Wave 0 stub and cannot be treated as real authentication.
+- Blockers: local DB test and full CI verification remain open. Do not resume Wave 1 until the Wave 0 gate is confirmed green.
+- Needs from others: restore a working Docker/Testcontainers environment or run the DB suite against a dedicated local PostgreSQL instance, then verify CI on `integration`.
+
+## 2026-12-14 G5 WAVE 1 QA CHECKPOINT MERGED
+- Branch and commit: `agent/g5-qa` @ `2177e7d`.
+- Done: CI PostgreSQL service and test command fixes, enhanced client secret scan, C1 review, and updated test report.
+- Tests run and result: branch build 13/13, lint 14/14, typecheck 14/14, Playwright 6/6 and unit/security checks passed. Local RLS suite was not run because PostgreSQL and Docker were stopped. Audit reported high and critical advisories.
+- Security note: `docs/reviews/C1-schema.md` flags announcement validity and faculty RLS coverage; both need correction before production.
+- Blockers: dependency audit and local RLS/CI verification remain open.
+- Needs from others: C1 and G1 address the advisories and RLS review findings, then G5 verifies the merged integration branch.
+
+## 2026-12-14 G2 LEARNING UI CHECKPOINT MERGED
+- Branch and commit: `agent/g2-learn-ui` @ `c98ff5c`.
+- Done: student dashboard, catalogue, course detail, lesson, enrolment and billing screen flows using typed mock data; Frappe source mappings are in `docs/specs/learn-ui.md` and `docs/LICENCE_NOTES.md`.
+- Tests run and result: branch build, lint, typecheck, 21 web tests and 3 security tests passed; merged integration validation remains pending.
+- Security note: client-side pricing, enrolment, device and view-limit states are demonstrations only. C2/C3 authoritative server checks and webhook-confirmed enrolment are required before live use.
+- Blockers: backend interfaces and merged integration checks.
+- Needs from others: C2/C3 publish auth and payment interfaces; G1 handles the dependency request in `REQUESTS.md`.
+
+## 2026-12-14 G3 EXAM AND SUPPORT UI CHECKPOINT MERGED
+- Branch and commit: `agent/g3-exam-ui` @ `53d8890`.
+- Done: exam, assignment, discussion, announcement, notification and live-class UI flows with typed mock data; Frappe source mappings are in `docs/specs/exam-ui.md` and `docs/LICENCE_NOTES.md`.
+- Tests run and result: branch build, lint, typecheck and 27 web tests passed; merged integration validation remains pending.
+- Security note: browser timers, tab locks, autosave and schedule display are UX only. C4/C5 APIs must enforce schedule, attempts, scoring and Meet access server-side.
+- Blockers: backend interfaces and merged integration checks.
+- Needs from others: C4/C5 publish exam and integration interfaces.
+
+## 2026-12-14 G4 ADMIN UI CHECKPOINT MERGED
+- Branch and commit: `agent/g4-admin` @ `b7d6c48`.
+- Done: admin and faculty panel routes, course builder, batches, student management, exams, evaluations, support, reports and audit UI using mock data; Frappe mappings are in `docs/specs/admin-ui.md` and `docs/LICENCE_NOTES.md`.
+- Tests run and result: branch build, lint, typecheck and 14 admin tests passed; merged integration validation remains pending.
+- Security note: role guards and audit entries in client state are demonstrations. C2 authorization, C1 RLS and server audit writes are required before live use.
+- Blockers: backend interfaces and merged integration checks.
+- Needs from others: C2-C5 publish interfaces; G5 review merged flows.
+
+## 2026-12-14 12:47 UTC OPERATOR INTEGRATION AND ANTIGRAVITY HANDOFF
+- Branch: `integration`.
+- Done: merged G5, G2, G3 and G4 ready checkpoints; preserved the Frappe-only decision. Fixed high/critical dependency findings, Windows formatting checks, and batch-announcement expiry with an additive migration and test. Wrote `docs/coordination/ANTIGRAVITY_HANDOFF.md` for remaining real flow work.
+- Tests run and result: combined build, lint, typecheck, unit/security tests, six browser shell tests, format check and high-severity dependency audit passed. New DB/RLS test is pending a PostgreSQL run; hosted CI is unavailable because no Git remote is configured.
+- Security note: merged student/admin UI uses mock state; no client check or computed price is production authorization.
+- Blockers: C2-C5 server interfaces, PostgreSQL verification, expanded G5 flow and access tests.
+- Needs from others: Antigravity G2-G5 follow the handoff and replace mocks once backend interfaces are published.
+
+## 2026-12-14 C2 SOURCE CORRECTION
+- Branch: `agent/c2-auth`.
+- Done: merged current `integration`; removed stale EaseLMS-first wording from `docs/specs/auth.md`. Frappe remains the only behaviour source.
+- Tests run and result: documentation and merge synchronization only; implementation and tests are next.
+- Security note: the Wave 0 cookie-presence middleware is not authentication.
+- Blockers: C1 device-session and playback-grant schema request remains open.
+- Needs from others: C1 review `REQUESTS.md`; G2/G4 wait for a real `@ca/auth` interface.

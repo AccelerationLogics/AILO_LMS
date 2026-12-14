@@ -1,14 +1,12 @@
 # C3 Payments, coupons, GST invoices (Codex)
 
-Source order: follow `docs/EASE_FIRST_PORT_PLAN.md`. Inspect EaseLMS checkout and payment state first; use Frappe for Razorpay, GST and coupons. Do not treat Stripe or Flutterwave callbacks as Razorpay verification.
-
 ## Mission
 Money in, access out, exactly once.
 
 ## Owns
 `packages/payments`, `apps/web/src/app/api/payments`.
 
-## Frappe gap reference (after EaseLMS audit)
+## Port from Frappe (read, spec, translate tests)
 `../../ref/frappe-lms/lms/lms/payments.py`, `get_order_summary` and `apply_gst` in `lms/lms/utils.py`, doctypes `lms_payment`, `lms_coupon`, `lms_coupon_item`, `lms_price`.
 Tests to translate: `lms/tests/api/test_payments.py`, `lms/tests/security/test_payment_callback_verification.py`, `lms/tests/test_coupon_redemption.py`, `lms/tests/fixtures/razorpay.py`.
 Known flaw: GST rate `0.18` and country `India` are literals in the reference. Make rate, place of supply and GSTIN rules configurable.

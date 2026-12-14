@@ -1,5 +1,5 @@
 // Generated from supabase/migrations/0001_core.sql. Do not edit by hand.
-import { z } from "zod";
+import { z } from 'zod';
 
 export const ProfilesRow = z.object({
   id: z.uuid(),

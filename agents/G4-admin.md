@@ -1,7 +1,5 @@
 # G4 Admin and faculty panel (Antigravity)
 
-Source order: follow `docs/EASE_FIRST_PORT_PLAN.md`. Inspect EaseLMS admin course builder, learners, dashboard and settings first; use Frappe for batch, live-class and evaluation gaps.
-
 ## Mission
 Everything the institute runs from a laptop.
 
@@ -11,7 +9,7 @@ Everything the institute runs from a laptop.
 ## Screens
 Course builder (Level, Subject, Chapter, Lecture, drag ordering). Lecture and PDF upload (VdoCipher id or upload, storage upload). Pricing, validity and view limits. Batches. Student management: block, reset devices, extend validity, offline enrolment. Coupons. Test builder: questions, options, explanations, negative marking, schedule. Answer evaluation with PDF annotation (marks plus drawn or typed comments saved as JSON). Doubt replies. Announcements. Live class scheduling. Reports and analytics. Referral settings. AI review screens (Wave 3). Roles: admin sees everything, faculty only their assigned batches.
 
-## Frappe fallback reference
+## Reference
 `../../ref/frappe-lms/frontend/src/pages/Courses/CourseEditor.vue`, `Batches/*`, `Quizzes.vue`, `Questions.vue`, `AssignmentSubmissions.vue`, `Statistics.vue`, `DataImport.vue`.
 
 ## Wave plan

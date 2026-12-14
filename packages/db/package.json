@@ -11,11 +11,31 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./browser": { "types": "./dist/browser.d.ts", "import": "./dist/browser.js", "default": "./dist/browser.js" },
-    "./server": { "types": "./dist/server.d.ts", "import": "./dist/server.js", "default": "./dist/server.js" },
-    "./service": { "types": "./dist/service.d.ts", "import": "./dist/service.js", "default": "./dist/service.js" },
-    "./worker": { "types": "./dist/worker.d.ts", "import": "./dist/worker.js", "default": "./dist/worker.js" },
-    "./types": { "types": "./dist/types.d.ts", "import": "./dist/types.js", "default": "./dist/types.js" }
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js",
+      "default": "./dist/browser.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js",
+      "default": "./dist/server.js"
+    },
+    "./service": {
+      "types": "./dist/service.d.ts",
+      "import": "./dist/service.js",
+      "default": "./dist/service.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "import": "./dist/worker.js",
+      "default": "./dist/worker.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js",
+      "default": "./dist/types.js"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -24,5 +44,9 @@
     "test": "vitest run --passWithNoTests",
     "clean": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\""
   },
-  "dependencies": { "@ca/contracts": "workspace:*", "@supabase/supabase-js": "^2.0.0", "server-only": "^0.0.1" }
+  "dependencies": {
+    "@ca/contracts": "workspace:*",
+    "@supabase/supabase-js": "^2.0.0",
+    "server-only": "^0.0.1"
+  }
 }

@@ -1,7 +1,5 @@
 # G2 Student learning UI (Antigravity)
 
-Source order: follow `docs/EASE_FIRST_PORT_PLAN.md`. Inspect EaseLMS learner pages and course player first, adapt useful UI into your owned paths, and use Frappe only for missing flows.
-
 ## Mission
 Everything a student sees while buying and studying.
 
@@ -11,7 +9,7 @@ Everything a student sees while buying and studying.
 ## Screens
 Dashboard. Catalogue and course detail with a free preview lecture. My courses. Lesson page with the VdoCipher player (token from C2), a moving watermark overlay showing name and phone, PDF notes viewer (signed URL), lecture list with progress, AI summary and notes tabs (feature-flagged, later). Checkout (calls C3 `createOrder`, opens Razorpay, shows result), invoices list, profile, "my devices".
 
-## Frappe fallback reference
+## Reference
 `../../ref/frappe-lms/frontend/src/pages/Courses/*`, `Lesson.vue`, `Billing.vue`, `Batches/*` (learner views). Take structure and flows, not code.
 
 ## Wave plan
