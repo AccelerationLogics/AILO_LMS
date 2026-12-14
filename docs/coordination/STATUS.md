@@ -21,9 +21,9 @@ Milestones that others wait for:
 
 | Agent | Wave | State | Branch | Blocked by |
 |---|---|---|---|---|
-| C1 schema | 0 | not started | agent/c1-schema | |
-| G1 shell | 0 | not started | agent/g1-shell | |
-| G5 qa | 0 | not started | agent/g5-qa | |
+| C1 schema | 0 | merged | agent/c1-schema | |
+| G1 shell | 0 | merged | agent/g1-shell | |
+| G5 qa | 0 | merged | agent/g5-qa | |
 | C2 auth | 1 | not started | agent/c2-auth | |
 | C3 payments | 1 | not started | agent/c3-payments | |
 | C4 assessment | 1 | not started | agent/c4-assessment | |
