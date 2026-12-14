@@ -6,3 +6,10 @@ export type {
   Actor,
   Enrollment,
 } from './access.js';
+export { issuePlaybackToken } from './playback.js';
+export type {
+  PlaybackActor,
+  PlaybackGrantRepository,
+  PlaybackToken,
+  VideoTokenProvider,
+} from './playback.js';
