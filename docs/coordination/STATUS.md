@@ -23,14 +23,14 @@ Milestones that others wait for:
 |---|---|---|---|---|
 | C1 schema | 0 | merged | agent/c1-schema | |
 | G1 shell | 0 | merged | agent/g1-shell | |
-| G5 qa | 0 | merged | agent/g5-qa | |
-| C2 auth | 1 | not started | agent/c2-auth | |
+| G5 qa | 0 | Wave 0 merged; Wave 1 QA in progress | agent/g5-qa | |
+| C2 auth | 1 | spec in progress | agent/c2-auth | |
 | C3 payments | 1 | not started | agent/c3-payments | |
 | C4 assessment | 1 | not started | agent/c4-assessment | |
 | C5 integrations | 1 | not started | agent/c5-integrations | |
-| G2 learn-ui | 1 | not started | agent/g2-learn-ui | |
-| G3 exam-ui | 1 | not started | agent/g3-exam-ui | |
-| G4 admin | 1 | not started | agent/g4-admin | |
+| G2 learn-ui | 1 | in progress | agent/g2-learn-ui | |
+| G3 exam-ui | 1 | in progress | agent/g3-exam-ui | |
+| G4 admin | 1 | in progress | agent/g4-admin | |
 
 (The operator updates the board. Agents append entries below.)
 
@@ -81,3 +81,11 @@ Milestones that others wait for:
 - Blockers: none for merge; integration verification is next.
 - Needs from others: G5 to merge `integration` into its worktree and run integration checks.
 - READY FOR MERGE `agent/g5-qa` @`834c0cf`
+
+## 2026-12-14 06:45 UTC OPERATOR SOURCE ORDER UPDATE
+- Branch and commit: `integration` @ `c72e055`
+- Done: owner chose EaseLMS-first implementation on the fixed Next.js/TypeScript/Supabase stack. `docs/EASE_FIRST_PORT_PLAN.md` maps all 30 features. `MASTER_PLAN.md`, both agent rule files and Wave 1 briefs now use EaseLMS first, Frappe for gaps, then CA-specific work.
+- Tests run and result: documentation-only change; source paths and EaseLMS SQL/API anchors inspected. No product code changed.
+- Security note: do not import EaseLMS resource downloads, progress service-role writes, payment callbacks or disabled type-checking without authorization and tests.
+- Blockers: none for existing branch work. Agents should keep their current edits, then merge `integration` after committing a coherent checkpoint.
+- Needs from others: G2-G4 and C2-C5 compare current work with the EaseLMS anchors before adding more feature code; G5 reviews adapted routes.
