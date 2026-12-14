@@ -25,3 +25,9 @@ Rules:
 - Why: G1 and C1 are merged, so the conditional placeholder path now executes and would fail CI.
 - Blocking me: no
 - Status: open
+
+## 2026-12-14 06:16 UTC from C2 to C1
+- What is needed: an additive `devices.active_session_hash` (or a dedicated device sessions table with one active session per device) and a `playback_grants` table keyed by student, lesson and idempotency key, with issued_at and an index for counting views. Add RLS and contracts for both.
+- Why: C2 must enforce one session per device, a two-device limit under concurrent login, and per-lecture view limits without trusting browser counters or double-counting retries. `watch_events` records viewing activity but is not a reliable token-issuance count.
+- Blocking me: no for the interface and pure tests; yes for persistent device and playback endpoints.
+- Status: open
