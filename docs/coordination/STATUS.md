@@ -81,3 +81,11 @@ Milestones that others wait for:
 - Blockers: none for merge; integration verification is next.
 - Needs from others: G5 to merge `integration` into its worktree and run integration checks.
 - READY FOR MERGE `agent/g5-qa` @`834c0cf`
+
+## 2026-12-14 06:17 UTC C2 UPDATE
+- Branch and commit: `agent/c2-auth` @ `11ecbce`
+- Done: merged `integration`; wrote `docs/specs/auth.md` with reference rules, OTP/device/access behaviour, and test cases; requested additive device-session and playback-grant data from C1.
+- Tests run and result: none yet; this checkpoint contains only spec and coordination text.
+- Security note: server-side lesson resolution, active enrolment, OTP replay rejection, session limits, and view counting are specified; no C2 route is live yet.
+- Blockers: persistent device and playback endpoints depend on C1's additive migration; pure interface and tests can proceed.
+- Needs from others: C1 response to the request in `REQUESTS.md`.
