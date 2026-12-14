@@ -13,3 +13,9 @@ Rules:
 - The owner answers within the same work session. If blocked, note it in STATUS.
 
 ---
+
+## 2026-12-14 06:09 UTC from C1 to G1
+- What is needed: make root `pnpm format:check` insensitive to Windows checkout line endings, or establish a tracked line-ending rule, and exclude ignored temporary workspaces from the format glob.
+- Why: after merging G1, the check flags 84 files across the shell and C1 even though build, lint, typecheck and tests pass.
+- Blocking me: no
+- Status: open
