@@ -23,7 +23,7 @@ Milestones that others wait for:
 |---|---|---|---|---|
 | C1 schema | 0 | merged | agent/c1-schema | |
 | G1 shell | 0 | merged | agent/g1-shell | |
-| G5 qa | 1 | QA checkpoint merged; DB and flow tests pending | agent/g5-qa | PostgreSQL |
+| G5 qa | 1 | 11 RLS tests merged; full flow tests pending | agent/g5-qa | C2-C5 APIs |
 | C2 auth | 1 | access decision merged; session/API pending | agent/c2-auth | C1 schema additions |
 | C3 payments | 1 | quote calculation merged; gateway/API pending | agent/c3-payments | |
 | C4 assessment | 1 | grading core merged; attempt/API pending | agent/c4-assessment | |
@@ -185,3 +185,11 @@ Milestones that others wait for:
 - Security note: faculty still lacks direct RLS reads for grading records; use verified server endpoints or an additive policy before faculty evaluation is live.
 - Blockers: authenticated C2-C5 APIs, provider adapters and full flow tests remain open.
 - Needs from others: C2-C5 complete server endpoints; G2-G4 wire them; G5 rerun the complete gate afterward.
+
+## 2026-12-14 OPERATOR C2-C5 DOMAIN CHECKPOINT REPORT
+- Branch: `integration`.
+- Done: merged tested C2 access, C3 quote, C4 grading and C5 Meet-link domain functions; merged G5's 11/11 PostgreSQL RLS suite.
+- Tests run and result: merged build 10/10, lint 14/14, typecheck 14/14, package and UI/security tests, format check, and high-severity audit passed. G5's 11/11 RLS and 6/6 Playwright shell runs passed on its branch before merge. Full business-flow E2E and hosted CI remain open.
+- Security note: these pure functions are not authenticated HTTP endpoints. Student/admin screens still use mocks; no payment, lesson, attempt or role action is production-authoritative.
+- Blockers: C1 additive device/playback/block schema, C2-C5 API/provider/persistence work, G2-G4 server wiring, G5 full-flow tests, and deployment configuration.
+- Needs from others: continue owned work in the order in `docs/coordination/ANTIGRAVITY_HANDOFF.md`; do not mark the platform complete until the release gate passes.
