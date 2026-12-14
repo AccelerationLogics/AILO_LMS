@@ -105,3 +105,11 @@ Milestones that others wait for:
 - Security note: `docs/reviews/C1-schema.md` flags announcement validity and faculty RLS coverage; both need correction before production.
 - Blockers: dependency audit and local RLS/CI verification remain open.
 - Needs from others: C1 and G1 address the advisories and RLS review findings, then G5 verifies the merged integration branch.
+
+## 2026-12-14 G2 LEARNING UI CHECKPOINT MERGED
+- Branch and commit: `agent/g2-learn-ui` @ `c98ff5c`.
+- Done: student dashboard, catalogue, course detail, lesson, enrolment and billing screen flows using typed mock data; Frappe source mappings are in `docs/specs/learn-ui.md` and `docs/LICENCE_NOTES.md`.
+- Tests run and result: branch build, lint, typecheck, 21 web tests and 3 security tests passed; merged integration validation remains pending.
+- Security note: client-side pricing, enrolment, device and view-limit states are demonstrations only. C2/C3 authoritative server checks and webhook-confirmed enrolment are required before live use.
+- Blockers: backend interfaces and merged integration checks.
+- Needs from others: C2/C3 publish auth and payment interfaces; G1 handles the dependency request in `REQUESTS.md`.
