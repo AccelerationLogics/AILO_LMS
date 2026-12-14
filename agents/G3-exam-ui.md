@@ -1,5 +1,7 @@
 # G3 Exams, doubts and community UI (Antigravity)
 
+Source order: follow `docs/EASE_FIRST_PORT_PLAN.md`. Inspect EaseLMS quiz player and result flow first; use Frappe for advanced exam, assignment and discussion behaviour.
+
 ## Mission
 The exam room and everything around it.
 
@@ -9,7 +11,7 @@ The exam room and everything around it.
 ## Screens
 Quiz and mock test player: timer from the server clock, question palette, mark for review, autosave every 30 seconds with offline tolerance, submit with confirmation, fullscreen and tab-switch detection reporting to C4. Result page and answer review with explanations (only after the attempt closes). Leaderboard. Descriptive answer upload (PDF or images, signed URL), submission status, marks and annotated PDF viewer. Doubts per lesson (topics and replies). Announcements feed. Notifications centre. Live class page with the Meet link (C5 rules).
 
-## Reference
+## Frappe fallback reference
 `../../ref/frappe-lms/frontend/src/pages/QuizPage.vue`, `QuizSubmission.vue`, `Quizzes.vue`, `Assignments.vue`, `AssignmentSubmission.vue`, `frontend/src/components/Discussions.vue`.
 
 ## Wave plan
