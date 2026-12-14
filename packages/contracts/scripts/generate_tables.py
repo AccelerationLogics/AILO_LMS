@@ -1,17 +1,18 @@
-"""Generate row schemas from 0001_core.sql. Run after editing the migration."""
+"""Generate row schemas from ordered migrations, including additive columns."""
 from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[3]
-sql = (root / 'supabase/migrations/0001_core.sql').read_text(encoding='utf-8')
+sql = '\n'.join(path.read_text(encoding='utf-8') for path in sorted((root / 'supabase/migrations').glob('*.sql')))
 out = Path(__file__).resolve().parents[1] / 'src/tables.ts'
 tables = re.findall(r'create table public\.(\w+) \(\n(.*?)\n\);', sql, re.S | re.I)
+additions = re.findall(r'alter table public\.(\w+) add column (\w+) (\w+)([^;]*);', sql, re.I)
 types = {
     'uuid': 'z.uuid()', 'text': 'z.string()', 'integer': 'z.number().int()',
     'boolean': 'z.boolean()', 'timestamptz': 'z.iso.datetime({ offset: true })',
     'jsonb': 'z.unknown()', 'numeric': 'z.number()', 'uuid[]': 'z.array(z.uuid())'
 }
-lines = ['// Generated from supabase/migrations/0001_core.sql. Do not edit by hand.',
+lines = ['// Generated from ordered supabase/migrations/*.sql. Do not edit by hand.',
          'import { z } from "zod";', '']
 names = []
 def columns(body: str) -> list[str]:
@@ -35,7 +36,8 @@ for table, body in tables:
     camel = ''.join(word.title() for word in table.split('_'))
     names.append((table, camel))
     lines.append(f'export const {camel}Row = z.object({{')
-    for line in columns(body):
+    extra_columns = [f'{field} {kind} {rest}' for target, field, kind, rest in additions if target == table]
+    for line in [*columns(body), *extra_columns]:
         m = re.match(r'(\w+)\s+(uuid\[\]|uuid|text|integer|boolean|timestamptz|jsonb|numeric(?:\(\d+,\d+\))?)(?:\s|$)(.*)', line, re.I | re.S)
         if not m:
             continue

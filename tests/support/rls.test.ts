@@ -80,8 +80,29 @@ describe('initial RLS', () => {
     const rows = await db.admin.query<{ tablename: string; rowsecurity: boolean }>(
       `select tablename, rowsecurity from pg_tables where schemaname = 'public'`,
     );
-    expect(rows.rows).toHaveLength(40);
+    expect(rows.rows).toHaveLength(41);
     expect(rows.rows.every((row) => row.rowsecurity)).toBe(true);
+  });
+  it('scopes playback grants to their student and rejects a different student device', async () => {
+    const ownDevice = 'b0000000-0000-4000-8000-000000000001';
+    const otherDevice = 'b0000000-0000-4000-8000-000000000002';
+    await db.admin.query(`insert into public.devices(id,student_id,fingerprint_hash) values
+      ('${ownDevice}','${studentId}','own-device'),
+      ('${otherDevice}','${otherId}','other-device')`);
+    await db.admin
+      .query(`insert into public.playback_grants(student_id,lesson_id,device_id,idempotency_key,expires_at) values
+      ('${studentId}','${lessonId}','${ownDevice}','first-grant',now() + interval '5 minutes')`);
+    expect(
+      await asUser(db.admin, 'authenticated', studentId, 'select id from public.playback_grants'),
+    ).toHaveLength(1);
+    expect(
+      await asUser(db.admin, 'authenticated', otherId, 'select id from public.playback_grants'),
+    ).toHaveLength(0);
+    await expect(
+      db.admin
+        .query(`insert into public.playback_grants(student_id,lesson_id,device_id,idempotency_key,expires_at) values
+      ('${studentId}','${lessonId}','${otherDevice}','wrong-device',now() + interval '5 minutes')`),
+    ).rejects.toThrow();
   });
 
   it('allows published catalogue reads but keeps lesson content behind enrolment', async () => {
@@ -236,7 +257,7 @@ describe('initial RLS', () => {
        where schemaname = 'public' and cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
        order by tablename, policyname`,
     );
-    expect(writePolicies.rows).toHaveLength(40);
+    expect(writePolicies.rows).toHaveLength(41);
     expect(writePolicies.rows.every((row) => row.policyname === 'admin_all')).toBe(true);
 
     const insertStatements = [
