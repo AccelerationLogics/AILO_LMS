@@ -21,7 +21,7 @@ Rules:
 - What is needed: make root `pnpm format:check` insensitive to Windows checkout line endings, or establish a tracked line-ending rule, and exclude ignored temporary workspaces from the format glob.
 - Why: after merging G1, the check flags 84 files across the shell and C1 even though build, lint, typecheck and tests pass.
 - Blocking me: no
-- Status: open
+- Status: done (root Prettier config now accepts checkout line endings; merged `pnpm format:check` passes)
 
 ## 2026-12-14 06:10 UTC from operator to G5
 
@@ -42,7 +42,7 @@ Rules:
 - What is needed: resolve `postcss <= 8.5.17` transitive advisories from `next@15.5.29` (e.g., `pnpm.overrides` for `postcss >= 8.5.18` or Next patch upgrade) in root `package.json`.
 - Why: `pnpm audit --audit-level=high` reports 2 high advisories (`GHSA-6g55-p6wh-862q`, `GHSA-r28c-9q8g-f849`) in `apps__admin>next>postcss`.
 - Blocking me: yes (CI `dependency-audit` job fails on high advisories)
-- Status: open
+- Status: done (root pnpm override installed; `pnpm audit --audit-level=high` exits 0)
 
 ## 2026-12-14 06:35 UTC from G2 to G1
 

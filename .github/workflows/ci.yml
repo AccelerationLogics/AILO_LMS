@@ -60,7 +60,7 @@ jobs:
         run: pnpm typecheck
 
       - name: Unit, Security & DB/RLS Tests
-        run: pnpm test
+        run: pnpm --filter "!@ca/e2e" test
 
       - name: Format Check
         run: pnpm format:check

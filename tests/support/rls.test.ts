@@ -36,7 +36,9 @@ beforeAll(async () => {
     insert into public.questions(body) values ('Which option is correct?');
   `);
 }, 120_000);
-afterAll(async () => { if (db) await db.close(); });
+afterAll(async () => {
+  if (db) await db.close();
+});
 
 describe('initial RLS', () => {
   it('enables RLS on every public table', async () => {
@@ -48,27 +50,75 @@ describe('initial RLS', () => {
   });
   it('allows published catalogue reads but keeps lesson content behind enrolment', async () => {
     expect(await asUser(db.admin, 'anon', null, 'select id from public.courses')).toHaveLength(1);
-    expect(await asUser(db.admin, 'authenticated', studentId, 'select id from public.lessons')).toHaveLength(2);
-    expect(await asUser(db.admin, 'authenticated', otherId, 'select id from public.lessons')).toEqual([{ id: previewId }]);
-    expect(await asUser(db.admin, 'anon', null, 'select id from public.lessons')).toEqual([{ id: previewId }]);
+    expect(
+      await asUser(db.admin, 'authenticated', studentId, 'select id from public.lessons'),
+    ).toHaveLength(2);
+    expect(
+      await asUser(db.admin, 'authenticated', otherId, 'select id from public.lessons'),
+    ).toEqual([{ id: previewId }]);
+    expect(await asUser(db.admin, 'anon', null, 'select id from public.lessons')).toEqual([
+      { id: previewId },
+    ]);
   });
   it('hides other students and rejects direct student writes', async () => {
-    const rows = await asUser(db.admin, 'authenticated', studentId, 'select id from public.profiles');
+    const rows = await asUser(
+      db.admin,
+      'authenticated',
+      studentId,
+      'select id from public.profiles',
+    );
     expect(rows).toEqual([{ id: studentId }]);
-    await expect(asUser(db.admin, 'authenticated', studentId,
-      `update public.courses set title = 'Tampered' where id = '${courseId}' returning id`)).resolves.toHaveLength(0);
-    expect(await asUser(db.admin, 'authenticated', adminId, 'select id from public.profiles')).toHaveLength(3);
+    await expect(
+      asUser(
+        db.admin,
+        'authenticated',
+        studentId,
+        `update public.courses set title = 'Tampered' where id = '${courseId}' returning id`,
+      ),
+    ).resolves.toHaveLength(0);
+    expect(
+      await asUser(db.admin, 'authenticated', adminId, 'select id from public.profiles'),
+    ).toHaveLength(3);
   });
   it('does not expose correct-answer source rows to students', async () => {
-    expect(await asUser(db.admin, 'authenticated', studentId, 'select id from public.questions')).toHaveLength(0);
-    expect(await asUser(db.admin, 'authenticated', adminId, 'select id from public.questions')).toHaveLength(1);
+    expect(
+      await asUser(db.admin, 'authenticated', studentId, 'select id from public.questions'),
+    ).toHaveLength(0);
+    expect(
+      await asUser(db.admin, 'authenticated', adminId, 'select id from public.questions'),
+    ).toHaveLength(1);
   });
   it('does not leak other batches announcements or Meet links', async () => {
-    expect(await asUser(db.admin, 'authenticated', studentId, 'select id from public.announcements')).toHaveLength(0);
-    expect(await asUser(db.admin, 'authenticated', studentId, 'select meet_url from public.live_classes')).toHaveLength(0);
+    expect(
+      await asUser(db.admin, 'authenticated', studentId, 'select id from public.announcements'),
+    ).toHaveLength(0);
+    expect(
+      await asUser(
+        db.admin,
+        'authenticated',
+        studentId,
+        'select meet_url from public.live_classes',
+      ),
+    ).toHaveLength(0);
+  });
+  it('revokes batch announcements when enrolment expires', async () => {
+    await db.admin.query(`insert into public.announcements(batch_id,title,body,published_at) values
+      ('20000000-0000-4000-8000-000000000001','Own batch notice','Private',now())`);
+    expect(
+      await asUser(db.admin, 'authenticated', studentId, 'select title from public.announcements'),
+    ).toEqual([{ title: 'Own batch notice' }]);
+    await db.admin.query(`update public.enrollments set valid_until = now() - interval '1 day'
+      where student_id = '${studentId}' and batch_id = '20000000-0000-4000-8000-000000000001'`);
+    expect(
+      await asUser(db.admin, 'authenticated', studentId, 'select title from public.announcements'),
+    ).toHaveLength(0);
   });
   it('revokes private lesson reads when enrolment expires', async () => {
-    await db.admin.query(`update public.enrollments set valid_until = now() - interval '1 day' where student_id = '${studentId}'`);
-    expect(await asUser(db.admin, 'authenticated', studentId, 'select id from public.lessons')).toEqual([{ id: previewId }]);
+    await db.admin.query(
+      `update public.enrollments set valid_until = now() - interval '1 day' where student_id = '${studentId}'`,
+    );
+    expect(
+      await asUser(db.admin, 'authenticated', studentId, 'select id from public.lessons'),
+    ).toEqual([{ id: previewId }]);
   });
 });

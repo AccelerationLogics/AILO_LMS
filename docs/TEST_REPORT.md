@@ -1,8 +1,21 @@
 # CA LMS Test Report
 
-> **Status:** Wave 0 integrated QA pass run by **G5** in `wt/g5` (merged with `integration` @ `61a9bf4`). Recorded strictly from observed tool runs.
+## Latest operator integration check (2026-12-14)
 
-## 1. Latest Integration Run Summary
+- Branch: `integration` after merging G5, G2, G3 and G4 Wave 1 checkpoints.
+- `pnpm build`: 10/10 tasks passed; student and admin routes compiled.
+- `pnpm lint`: 14/14 tasks passed. `pnpm typecheck`: 14/14 tasks passed.
+- Unit/security run excluding DB and E2E: passed; web 45/45 and admin 14/14 tests passed.
+- `pnpm --filter @ca/e2e test`: 6/6 browser shell tests passed.
+- `pnpm format:check`: passed after adding cross-platform line-ending handling and formatting seven remaining files.
+- `pnpm audit --audit-level=high`: exit 0; five moderate advisories remain.
+- DB/RLS: not rerun locally. Docker is stopped; the installed PostgreSQL service could not be started from this session. The new announcement-expiry migration and seventh RLS test need a PostgreSQL run.
+- Hosted CI: not run; this local repository has no Git remote configured.
+- Product flow: G2-G4 pages still use mock data. See `docs/coordination/ANTIGRAVITY_HANDOFF.md` for server integration and acceptance gate.
+
+> **Earlier G5 branch report:** Wave 0 QA run in `wt/g5` at base `61a9bf4`. The results below are historical; use the operator check above for the latest merged state.
+
+## 1. Earlier G5 Branch Run Summary
 - **Date (UTC):** 2026-12-14
 - **Branch / Base:** `agent/g5-qa` merged with `integration` (`61a9bf4`)
 - **Build (`pnpm build`):** **13/13 tasks passed** (`apps/web`, `apps/admin`, `apps/worker`, all 7 packages)

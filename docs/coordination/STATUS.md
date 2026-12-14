@@ -23,14 +23,14 @@ Milestones that others wait for:
 |---|---|---|---|---|
 | C1 schema | 0 | merged | agent/c1-schema | |
 | G1 shell | 0 | merged | agent/g1-shell | |
-| G5 qa | 0 | Wave 0 merged; CI gate under review | agent/g5-qa | |
-| C2 auth | 1 | paused after prior spec work | agent/c2-auth | Wave 0 validation |
+| G5 qa | 1 | QA checkpoint merged; DB and flow tests pending | agent/g5-qa | PostgreSQL |
+| C2 auth | 1 | spec checkpoint; server implementation pending | agent/c2-auth | C1 schema additions |
 | C3 payments | 1 | not started | agent/c3-payments | |
 | C4 assessment | 1 | not started | agent/c4-assessment | |
 | C5 integrations | 1 | not started | agent/c5-integrations | |
-| G2 learn-ui | 1 | paused after prior work | agent/g2-learn-ui | Wave 0 validation |
-| G3 exam-ui | 1 | paused after prior work | agent/g3-exam-ui | Wave 0 validation |
-| G4 admin | 1 | paused after prior work | agent/g4-admin | Wave 0 validation |
+| G2 learn-ui | 1 | mock UI merged; server wiring pending | agent/g2-learn-ui | C2/C3 interfaces |
+| G3 exam-ui | 1 | mock UI merged; server wiring pending | agent/g3-exam-ui | C4/C5 interfaces |
+| G4 admin | 1 | mock UI merged; server wiring pending | agent/g4-admin | C2-C5 interfaces |
 
 (The operator updates the board. Agents append entries below.)
 
@@ -129,3 +129,11 @@ Milestones that others wait for:
 - Security note: role guards and audit entries in client state are demonstrations. C2 authorization, C1 RLS and server audit writes are required before live use.
 - Blockers: backend interfaces and merged integration checks.
 - Needs from others: C2-C5 publish interfaces; G5 review merged flows.
+
+## 2026-12-14 12:47 UTC OPERATOR INTEGRATION AND ANTIGRAVITY HANDOFF
+- Branch: `integration`.
+- Done: merged G5, G2, G3 and G4 ready checkpoints; preserved the Frappe-only decision. Fixed high/critical dependency findings, Windows formatting checks, and batch-announcement expiry with an additive migration and test. Wrote `docs/coordination/ANTIGRAVITY_HANDOFF.md` for remaining real flow work.
+- Tests run and result: combined build, lint, typecheck, unit/security tests, six browser shell tests, format check and high-severity dependency audit passed. New DB/RLS test is pending a PostgreSQL run; hosted CI is unavailable because no Git remote is configured.
+- Security note: merged student/admin UI uses mock state; no client check or computed price is production authorization.
+- Blockers: C2-C5 server interfaces, PostgreSQL verification, expanded G5 flow and access tests.
+- Needs from others: Antigravity G2-G5 follow the handoff and replace mocks once backend interfaces are published.
