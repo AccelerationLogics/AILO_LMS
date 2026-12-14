@@ -177,3 +177,11 @@ Milestones that others wait for:
 - Security note: actor identity/role must come from a verified session. The link is not exposed to an unenrolled or expired student.
 - Blockers: live-class routes and persistence, notifications, providers, retries, referrals and AI are not implemented.
 - Needs from others: G3/G4 keep mock class/support data until server routes exist; G5 verify the matching RLS policy in PostgreSQL.
+
+## 2026-12-14 G5 POSTGRESQL RLS CHECKPOINT MERGED
+- Branch and commit: `agent/g5-qa` @ `8834ea4`.
+- Done: ran the C1 migrations including `0002_announcements_enrolment_expiry.sql` against an isolated PostgreSQL 18 instance; expanded faculty isolation, class-window, revocation and non-admin write-denial checks. Updated `docs/TEST_REPORT.md` and `docs/reviews/C1-schema.md`.
+- Tests run and result: 11/11 RLS tests, 45/45 web, 14/14 admin, 3/3 UI, 3/3 security, 6/6 Playwright shell tests; build, lint, typecheck, format and high-severity audit passed on G5's branch. The newly merged C2-C5 domain tests passed separately on `integration`.
+- Security note: faculty still lacks direct RLS reads for grading records; use verified server endpoints or an additive policy before faculty evaluation is live.
+- Blockers: authenticated C2-C5 APIs, provider adapters and full flow tests remain open.
+- Needs from others: C2-C5 complete server endpoints; G2-G4 wire them; G5 rerun the complete gate afterward.
