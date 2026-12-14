@@ -1,10 +1,10 @@
-# MASTER PLAN: Port Frappe LMS to Next.js + TypeScript + Supabase
+# MASTER PLAN: Build CA LMS with EaseLMS first, then Frappe gaps
 
 ## 1. Goal
 
 A web LMS for one CA coaching institute (CA Foundation, Intermediate, Final), sized for 10,000 students, go-live 31 January 2027.
 
-We are porting the behaviour of Frappe LMS (reference: Python and Vue) into our stack, and building the CA-specific features Frappe does not have. We do not copy files. We read the reference, write a short spec, write tests first, then write idiomatic TypeScript.
+Source order, decided by the owner on 14 December 2026: keep Next.js, TypeScript and Supabase; reuse the in-scope EaseLMS implementation first; use Frappe Learning to fill behaviour EaseLMS lacks; then build CA-specific gaps. Read `docs/EASE_FIRST_PORT_PLAN.md` before starting or continuing a feature. This source order supersedes any Frappe-first wording in an individual agent brief. Reuse code only after adapting it to our contracts and tests. The existing shell, schema, and work in agent branches stay in place.
 
 Worst load: a mock test that all 10,000 students start in the same minute. Normal peak: about 2,000 students online.
 
@@ -47,11 +47,9 @@ Web only, laptop first, works in mobile browsers. Anything not listed is out.
 
 Out of scope: iOS or Android apps, certificates, programs, jobs board, SCORM, programming exercises, badges, gateways other than Razorpay, multi-currency, languages other than English (keep all UI strings in one place so translation is possible later).
 
-## 3. What is a port and what is net-new
+## 3. Source order and feature gaps
 
-Port (behaviour exists in Frappe; read it, then translate): course, chapter and lesson structure; batches and batch enrolment; enrolment and course progress; coupons; payments and GST calculation; quizzes, questions, options, submissions, results, negative marking, scheduling, violation log; assignments and submissions; discussions; live class and Google Meet settings; lesson notes; video watch duration; announcements; notification patterns.
-
-Net-new (Frappe has no match found; design and build): VdoCipher DRM and watermark, phone OTP, two-device limit, enrolment validity and view limits, WhatsApp and web push, leaderboards, referral programme, AI summary, notes and quiz generation, PDF annotation of handwritten answers, GST invoice PDF, Razorpay webhook idempotency.
+`docs/EASE_FIRST_PORT_PLAN.md` maps all 30 features to concrete EaseLMS modules, Frappe fallbacks, and new work. EaseLMS is the primary source for dashboards, catalogue, course pages and builder, lesson UI, progress, basic quizzes, reports, and email patterns. Frappe is the next source for batches, scheduled/negative-marked quizzes, assignments, Google Meet, discussions, announcements, Razorpay, GST and coupons. CA-only work includes VdoCipher DRM/watermark, phone OTP and device/view limits, WhatsApp and web push, leaderboards, referrals, PDF annotation and GST invoice PDF. Verify any claimed source behaviour in code before counting it as complete.
 
 ## 4. Stack (fixed)
 
@@ -88,8 +86,8 @@ Dependencies: add a package dependency only in your own package.json. Only G1 ch
 ## 6. Reference code
 
 Located outside the repo, read-only. From your worktree (`<ROOT>/wt/<id>`):
-- `../../ref/frappe-lms` (Python backend in `lms/lms/`, Vue UI in `frontend/src/`, tests in `lms/tests/` and each doctype's `test_*.py`, e2e in `e2e/`)
-- `../../ref/easelms` (Next.js and Supabase patterns only; no tests, type errors ignored in its build, so do not copy its habits)
+- `../../ref/easelms` (primary feature source: Next.js UI and routes, Supabase SQL/RLS, React hooks, payment and email flows). Its `courses` and `lessons` use integer IDs and its app combines student/admin routes; adapt to our UUID contracts and split apps. Its Next config ignores type errors, so our strict checks remain mandatory.
+- `../../ref/frappe-lms` (secondary behaviour and test source: Python backend in `lms/lms/`, Vue UI in `frontend/src/`, tests in `lms/tests/` and each doctype's `test_*.py`, e2e in `e2e/`)
 
 Useful anchors verified on 14 Dec 2026: `lms/lms/payments.py`, `lms/lms/utils.py` (including `apply_gst`), `lms/lms/api.py`, `lms/lms/permissions.py`, `lms/auth.py`, `lms/lms/doctype/*` (77 doctypes; port only in-scope ones), `lms/tests/api/test_payments.py`, `lms/tests/security/test_payment_callback_verification.py`, `lms/tests/test_coupon_redemption.py`, `frontend/src/pages/*.vue`, `e2e/quiz.spec.ts`.
 
@@ -98,7 +96,7 @@ Known weak spots in the reference, so we do not copy them: GST rate `0.18` and c
 ## 7. Waves and milestones
 
 - **Wave 0** (start here): C1 posts CONTRACTS v0 FROZEN. G1 posts SHELL READY. G5 sets up CI and test harness. Nobody else starts building yet.
-- **Wave 1**: C2, C3, C4, C5, G2, G3, G4 start. First task is always the spec and the translated tests, then implementation behind the published contracts. UI agents use typed mock data until the backend interface is published.
+- **Wave 1**: C2, C3, C4, C5, G2, G3, G4 start. First compare the assigned EaseLMS module to our feature contract, write the spec and tests, then adapt its implementation behind the published contracts. Use Frappe only for the remaining behaviour. UI agents use typed mock data until the backend interface is published.
 - **Wave 2**: integration. Replace mocks with real calls. G5 runs the end-to-end flows against `integration` daily and posts INTEGRATION GREEN or the failures.
 - **Wave 3**: AI features (C5, G4), hardening, load test at 10,000 students, security review, backup and restore drill.
 
@@ -117,7 +115,7 @@ AI features are last on purpose. They must never block launch.
 
 ## 9. Testing standard
 
-- Test first. For every ported behaviour, translate the matching Frappe test (Python, Vitest or Playwright) into our stack before writing the code.
+- Test first. For reused EaseLMS behaviour, write a meaningful test because its checked-out implementation has limited automated coverage. For behaviour taken from Frappe, translate the matching Frappe test (Python, Vitest or Playwright) into our stack before writing the code.
 - DB-backed tests use a Postgres testcontainer with the repo migrations applied and a stub of the Supabase `auth` schema, provided by C1 in `tests/support`. Do not run `supabase start` in worktrees; ports collide. Only C1 and G5 run the full Supabase stack, one at a time.
 - External services (Razorpay, VdoCipher, WhatsApp, Meet, AI) are behind interfaces with mocks. CI never calls a real provider.
 - Every API route has an access test: anon, student, unenrolled student, faculty, admin.

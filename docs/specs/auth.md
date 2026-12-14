@@ -1,6 +1,12 @@
 # Auth and access v1 specification
 
-## Reference behaviour retained
+## EaseLMS implementation starting point
+
+Start with `ref/easelms/apps/lms/app/api/auth/login/route.ts`, `signup/route.ts`, `reset-password/route.ts`, and `verify-reset-code/route.ts` for the existing Next.js and Supabase login and password recovery flow. Adapt `utils/server-auth.ts` and `utils/enrollment.ts` for authenticated server access and enrolment checks. Inspect `app/api/progress/route.ts` and `supabase/migrations/database_setup.sql` for progress and data flow, then map every imported query to C1's UUID contracts and RLS. Preserve the current app's separate student and admin roles.
+
+EaseLMS's email/password and reset-code flow does not implement the required phone OTP, two-device rule, VdoCipher playback grants, or private PDF access. Build those on the current stack using the interfaces below. Audit EaseLMS service-role progress writes and resource downloads before adapting them; a signed-in user alone must never authorize another learner's data or a supplied storage URL.
+
+## Frappe behaviour for gaps
 
 Frappe LMS `lms/lms/permissions.py` allows published course metadata, limits private course content to members or authors, and keeps progress and watch records scoped to their learner. `course_lesson.py:save_progress` resolves the lesson's stored course before checking membership and rejects a mismatched client course ID. We keep those rules. Our `valid_until`, device and view-limit checks are stricter additions. Student lesson reads depend on C1 RLS; the API must repeat authorization before issuing a signed resource or playback token.
 
@@ -26,7 +32,7 @@ The playback endpoint checks active enrolment, lesson ownership, device session,
 
 ## Tests before implementation
 
-Translate Frappe's membership, lesson-course and progress tests, then add: anonymous and unenrolled access denial; expired/revoked enrolment; third-device race; admin reset; OTP expiry, attempts, rate limits and replay; playback view limit and token idempotency; another student's PDF path denial; all route roles (anon, student, unenrolled student, faculty, admin). Provider calls use mocks in CI.
+Adapt EaseLMS auth, enrolment and progress tests to C1's contracts, then translate Frappe's membership and lesson-course cases for gaps. Add: anonymous and unenrolled access denial; expired/revoked enrolment; third-device race; admin reset; OTP expiry, attempts, rate limits and replay; playback view limit and token idempotency; another student's PDF path denial; all route roles (anon, student, unenrolled student, faculty, admin). Provider calls use mocks in CI.
 
 ## Contract dependencies
 

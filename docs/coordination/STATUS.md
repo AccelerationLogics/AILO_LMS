@@ -23,14 +23,14 @@ Milestones that others wait for:
 |---|---|---|---|---|
 | C1 schema | 0 | merged | agent/c1-schema | |
 | G1 shell | 0 | merged | agent/g1-shell | |
-| G5 qa | 0 | merged | agent/g5-qa | |
-| C2 auth | 1 | not started | agent/c2-auth | |
+| G5 qa | 0 | Wave 0 merged; Wave 1 QA in progress | agent/g5-qa | |
+| C2 auth | 1 | spec in progress | agent/c2-auth | |
 | C3 payments | 1 | not started | agent/c3-payments | |
 | C4 assessment | 1 | not started | agent/c4-assessment | |
 | C5 integrations | 1 | not started | agent/c5-integrations | |
-| G2 learn-ui | 1 | not started | agent/g2-learn-ui | |
-| G3 exam-ui | 1 | not started | agent/g3-exam-ui | |
-| G4 admin | 1 | not started | agent/g4-admin | |
+| G2 learn-ui | 1 | in progress | agent/g2-learn-ui | |
+| G3 exam-ui | 1 | in progress | agent/g3-exam-ui | |
+| G4 admin | 1 | in progress | agent/g4-admin | |
 
 (The operator updates the board. Agents append entries below.)
 
@@ -82,10 +82,18 @@ Milestones that others wait for:
 - Needs from others: G5 to merge `integration` into its worktree and run integration checks.
 - READY FOR MERGE `agent/g5-qa` @`834c0cf`
 
-## 2026-12-14 06:17 UTC C2 UPDATE
-- Branch and commit: `agent/c2-auth` @ `11ecbce`
-- Done: merged `integration`; wrote `docs/specs/auth.md` with reference rules, OTP/device/access behaviour, and test cases; requested additive device-session and playback-grant data from C1.
-- Tests run and result: none yet; this checkpoint contains only spec and coordination text.
-- Security note: server-side lesson resolution, active enrolment, OTP replay rejection, session limits, and view counting are specified; no C2 route is live yet.
-- Blockers: persistent device and playback endpoints depend on C1's additive migration; pure interface and tests can proceed.
-- Needs from others: C1 response to the request in `REQUESTS.md`.
+## 2026-12-14 06:45 UTC OPERATOR SOURCE ORDER UPDATE
+- Branch and commit: `integration` @ `c72e055`
+- Done: owner chose EaseLMS-first implementation on the fixed Next.js/TypeScript/Supabase stack. `docs/EASE_FIRST_PORT_PLAN.md` maps all 30 features. `MASTER_PLAN.md`, both agent rule files and Wave 1 briefs now use EaseLMS first, Frappe for gaps, then CA-specific work.
+- Tests run and result: documentation-only change; source paths and EaseLMS SQL/API anchors inspected. No product code changed.
+- Security note: do not import EaseLMS resource downloads, progress service-role writes, payment callbacks or disabled type-checking without authorization and tests.
+- Blockers: none for existing branch work. Agents should keep their current edits, then merge `integration` after committing a coherent checkpoint.
+- Needs from others: G2-G4 and C2-C5 compare current work with the EaseLMS anchors before adding more feature code; G5 reviews adapted routes.
+
+## 2026-12-14 06:50 UTC C2 SOURCE ORDER SYNC
+- Branch: `agent/c2-auth`; earlier auth specification and additive schema request committed at `11ecbce`.
+- Done: merged the operator's EaseLMS-first plan into C2 and revised `docs/specs/auth.md` to start from EaseLMS auth, enrolment, and progress code. Frappe is a behaviour reference for missing access rules.
+- Tests run and result: documentation-only update; `git diff --check` before merge commit.
+- Security note: do not carry over EaseLMS service-role progress bypasses or URL-driven resource downloads without ownership checks.
+- Blockers: persistent device sessions and playback grants need C1's additive schema request in `REQUESTS.md`.
+- Needs from others: C1 to review the additive schema request; G2-G4 to align current UI work with the source order.

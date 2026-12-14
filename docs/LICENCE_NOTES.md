@@ -4,7 +4,7 @@ Frappe LMS and EaseLMS are both AGPL-3.0. Code we write by reading and translati
 
 Not legal advice. Get a lawyer's opinion before reselling this as a product.
 
-Keep a list here of every module translated from the reference, with the reference path.
+Keep a list here of every module copied, adapted or translated from either reference. Record the source repository, path, commit and agent. Preserve existing upstream notices in reused code.
 
-| Our module | Reference path | Agent |
-|---|---|---|
+| Our module | Source repository/path | Source commit | Reuse type | Agent |
+|---|---|---|---|---|

@@ -1,12 +1,14 @@
 # C2 Auth and access control (Codex)
 
+Source order: follow `docs/EASE_FIRST_PORT_PLAN.md`. Inspect EaseLMS auth, enrolment and progress code first; use Frappe for missing access behaviour. Keep the security acceptance tests below.
+
 ## Mission
 Who may log in, from which device, and what they may open. This is the most security-critical backend package.
 
 ## Owns
 `packages/auth`, `apps/web/src/app/api/auth`, `apps/web/src/app/api/access`, `apps/web/src/app/(auth)`.
 
-## Port from Frappe (read, spec, translate tests)
+## Frappe gap reference (after EaseLMS audit)
 `../../ref/frappe-lms/lms/lms/permissions.py`, `lms/auth.py`, enrolment functions in `lms/lms/utils.py` and `lms/lms/api.py`, doctypes `lms_enrollment`, `lms_batch_enrollment`, `lms_course_progress`, `lms_video_watch_duration`. Look for every `ignore_permissions` use in `api.py` and write down what it bypasses and whether we need that behaviour.
 
 ## Net-new
