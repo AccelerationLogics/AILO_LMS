@@ -193,3 +193,10 @@ Milestones that others wait for:
 - Security note: these pure functions are not authenticated HTTP endpoints. Student/admin screens still use mocks; no payment, lesson, attempt or role action is production-authoritative.
 - Blockers: C1 additive device/playback/block schema, C2-C5 API/provider/persistence work, G2-G4 server wiring, G5 full-flow tests, and deployment configuration.
 - Needs from others: continue owned work in the order in `docs/coordination/ANTIGRAVITY_HANDOFF.md`; do not mark the platform complete until the release gate passes.
+
+## 2026-12-14 C1 ACCESS SESSION SCHEMA MERGED
+
+- Branch and commit: `agent/c1-schema` @ `c9a01bf`, merged into `integration`.
+- Done: added `profiles.blocked_at`, `devices.active_session_hash`, and `playback_grants` with student/device ownership constraint and RLS; regenerated the shared row contracts.
+- Tests run and result: 12/12 RLS tests passed against fresh PostgreSQL 18. The merged build, lint and typecheck passed. The new fields are not yet used by authenticated endpoints.
+- Blockers: C2 session/device/playback routes, C3 payment persistence and webhook, C4 exam persistence, C5 provider routes, G2-G4 server wiring and G5 full-flow tests remain open.

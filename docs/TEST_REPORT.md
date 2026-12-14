@@ -1,8 +1,8 @@
 # CA LMS Test Report
 
-## Current integration status after C2-C5 domain checkpoints
+## Current integration status after C1 access-session migration and C2-C5 domain checkpoints
 
-`integration` now includes tested pure functions for access decisions, order quotes, MCQ grading and Meet-link access. The combined build (10/10), lint (14/14), typecheck (14/14), unit/security tests, format check and high-severity dependency audit passed. G5's PostgreSQL 18 RLS expansion (11/11) and six browser shell tests are merged. Authenticated API routes, provider adapters, persistent payment/attempt flows and end-to-end business journeys are still missing, so the platform is not release-ready. Hosted CI has not run because no Git remote is configured.
+`integration` now includes tested pure functions for access decisions, order quotes, MCQ grading and Meet-link access. C1 added account blocking, a device session hash and student-scoped playback grants in `0003_access_sessions.sql`. The 12/12 RLS suite passed against fresh PostgreSQL 18 after this migration. The combined build (10/10), lint (14/14), typecheck (14/14), unit/security tests, format check and high-severity dependency audit passed. Six browser shell tests are merged. Authenticated API routes, provider adapters, persistent payment/attempt flows and end-to-end business journeys are still missing, so the platform is not release-ready. Hosted CI has not run because no Git remote is configured.
 
 ## Latest G5 QA & PostgreSQL RLS Verification (2026-12-14)
 
