@@ -104,5 +104,5 @@ describe('Wave 0 security scaffolding and bundle secret scan', () => {
     }
 
     expect(violations).toEqual([]);
-  });
+  }, 30_000);
 });

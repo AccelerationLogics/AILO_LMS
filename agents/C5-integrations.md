@@ -1,14 +1,12 @@
 # C5 Notifications, live classes, referrals, AI (Codex)
 
-Source order: follow `docs/EASE_FIRST_PORT_PLAN.md`. Inspect EaseLMS email flows first; use Frappe for live classes, announcements and in-app notifications, then build the remaining integrations.
-
 ## Mission
 Everything that talks to the outside world or runs in the background, except payments and grading.
 
 ## Owns
 `packages/integrations`, `apps/web/src/app/api/integrations`, `apps/worker/src/jobs/integrations`.
 
-## Frappe gap reference (after EaseLMS audit)
+## Port from Frappe (read, spec, translate tests)
 Doctypes `lms_live_class`, `lms_google_meet_settings`, `lms_video_transcript`; notification handling in `lms/lms/utils.py` (`handle_notifications`, `publish_notifications`); announcement code in `lms/lms/api.py`.
 
 ## Net-new

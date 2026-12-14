@@ -23,14 +23,14 @@ Milestones that others wait for:
 |---|---|---|---|---|
 | C1 schema | 0 | merged | agent/c1-schema | |
 | G1 shell | 0 | merged | agent/g1-shell | |
-| G5 qa | 0 | Wave 0 merged; Wave 1 QA in progress | agent/g5-qa | |
-| C2 auth | 1 | spec in progress | agent/c2-auth | |
+| G5 qa | 0 | Wave 0 merged; CI gate under review | agent/g5-qa | |
+| C2 auth | 1 | paused after prior spec work | agent/c2-auth | Wave 0 validation |
 | C3 payments | 1 | not started | agent/c3-payments | |
 | C4 assessment | 1 | not started | agent/c4-assessment | |
 | C5 integrations | 1 | not started | agent/c5-integrations | |
-| G2 learn-ui | 1 | in progress | agent/g2-learn-ui | |
-| G3 exam-ui | 1 | in progress | agent/g3-exam-ui | |
-| G4 admin | 1 | in progress | agent/g4-admin | |
+| G2 learn-ui | 1 | paused after prior work | agent/g2-learn-ui | Wave 0 validation |
+| G3 exam-ui | 1 | paused after prior work | agent/g3-exam-ui | Wave 0 validation |
+| G4 admin | 1 | paused after prior work | agent/g4-admin | Wave 0 validation |
 
 (The operator updates the board. Agents append entries below.)
 
@@ -89,3 +89,11 @@ Milestones that others wait for:
 - Security note: do not import EaseLMS resource downloads, progress service-role writes, payment callbacks or disabled type-checking without authorization and tests.
 - Blockers: none for existing branch work. Agents should keep their current edits, then merge `integration` after committing a coherent checkpoint.
 - Needs from others: G2-G4 and C2-C5 compare current work with the EaseLMS anchors before adding more feature code; G5 reviews adapted routes.
+
+## 2026-12-14 07:37 UTC OPERATOR DECISION CORRECTION AND WAVE 0 CHECK
+- Branch: `integration`.
+- Done: owner superseded the EaseLMS-first addendum. Frappe LMS is the only behaviour source; EaseLMS is optional reading for Next.js and Supabase patterns and its code must not be imported. Restored the Frappe-first master plan and briefs, removed the addendum, and paused Wave 1 activity pending Wave 0 validation. G1, C1, and G5 were already merged into `integration` before this correction.
+- Tests run and result: `pnpm build`, `pnpm lint`, and `pnpm typecheck` passed. `pnpm test` failed locally: the PostgreSQL testcontainer could not start and the RLS setup hook timed out; the bundle secret scan passed after its timeout was raised. G5 CI's DB job was fixed to invoke the existing `@ca/test-support` test script.
+- Security note: no EaseLMS feature code was imported into `integration`; the current middleware remains a Wave 0 stub and cannot be treated as real authentication.
+- Blockers: local DB test and full CI verification remain open. Do not resume Wave 1 until the Wave 0 gate is confirmed green.
+- Needs from others: restore a working Docker/Testcontainers environment or run the DB suite against a dedicated local PostgreSQL instance, then verify CI on `integration`.

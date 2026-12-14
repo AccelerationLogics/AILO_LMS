@@ -1,14 +1,12 @@
 # C4 Assessment engine and worker (Codex)
 
-Source order: follow `docs/EASE_FIRST_PORT_PLAN.md`. Inspect EaseLMS quiz, attempt and builder code first; use Frappe for scheduling, negative marking, violations and assignment behaviour that EaseLMS lacks.
-
 ## Mission
 Quizzes, mock tests, descriptive answers, grading and leaderboards, built to survive 10,000 students starting a test in the same minute.
 
 ## Owns
 `packages/assessment`, `apps/web/src/app/api/assessment`, `apps/worker` (runner and `src/jobs/assessment`).
 
-## Frappe gap reference (after EaseLMS audit)
+## Port from Frappe (read, spec, translate tests)
 Doctypes `lms_quiz`, `lms_question`, `lms_option`, `lms_quiz_question`, `lms_quiz_submission`, `lms_quiz_result`, `lms_quiz_violation_log`, `lms_assignment`, `lms_assignment_submission`. Quiz logic in `lms/lms/api.py` and `lms/lms/utils.py` (search for quiz, submission, grade). Tests: each doctype's `test_*.py` and `../../ref/frappe-lms/e2e/quiz.spec.ts`.
 Behaviours to keep: duration, shuffle, attempt limits, passing percentage, negative marking, scheduling window, fullscreen and proctoring violations with a maximum, show answers rules.
 
