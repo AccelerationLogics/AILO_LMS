@@ -8,11 +8,9 @@ Reviewed against `integration` (`supabase/migrations/0001_core.sql`, `packages/d
 
 ## Findings
 
-### [Medium] `visible_announcements` does not check `valid_until` expiry
-- **Location:** `supabase/migrations/0001_core.sql` line 328–331
-- **Detail:** `visible_announcements` checks `e.revoked_at is null` but omits `(e.valid_until is null or e.valid_until > now())`, unlike `private.can_study_course` and `visible_live_classes`.
-- **Impact:** A student whose batch enrolment has expired continues to see that batch's announcements.
-- **Recommendation:** Request an additive migration from `C1` adding `(e.valid_until is null or e.valid_until > now())` to `visible_announcements`.
+### [Medium -> Resolved in `0002`] `visible_announcements` does not check `valid_until` expiry
+- **Location:** `supabase/migrations/0001_core.sql` line 328–331 (fixed in `supabase/migrations/0002_announcements_enrolment_expiry.sql`)
+- **Status:** Verified passing on PostgreSQL 18 via `tests/support/rls.test.ts` (`revokes batch announcements when enrolment expires`).
 
 ### [Medium] Faculty read gap on assessment & evaluation tables
 - **Location:** `supabase/migrations/0001_core.sql` lines 305–321
@@ -31,8 +29,6 @@ Reviewed against `integration` (`supabase/migrations/0001_core.sql`, `packages/d
 - **Location:** `packages/db/package.json`, `packages/db/src/service-core.ts`, `packages/db/src/worker.ts`
 - **Detail:** `service-core.ts` intentionally omits `import 'server-only'` so Node workers (`./worker`) can import it. Keep `./worker` and `./service-core` blocked from browser/client bundles in G5's bundle scan.
 
-### [Missing Tests] Incomplete RLS matrix in `tests/support/rls.test.ts`
-- **Detail:** Current 6 tests cover `anon`, `student`, `other_student`, and `admin`, with only one write-denial check (`UPDATE public.courses`). Missing:
-  1. `faculty` role isolation (assigned batch vs. unassigned batch).
-  2. `INSERT` / `UPDATE` / `DELETE` denial assertions across all 40 tables for non-admin roles.
-  3. Expiry checks on `announcements` and `live_classes`.
+### [Missing Tests -> Extended in G5 Wave 1] Incomplete RLS matrix in `tests/support/rls.test.ts`
+- **Status:** Extended `tests/support/rls.test.ts` to 11 tests (all passing on fresh PostgreSQL 18): added `faculty` assigned-batch isolation, `live_classes.meet_url` time window checks, `revoked_at` revocation, and `anon`/`student`/`faculty` `INSERT`/`UPDATE`/`DELETE` denials across `pg_policies` and live queries.
+- **Remaining:** Test `C2` additive tables (`playback_grants`, `devices.active_session_hash`) once C1 adds them.
