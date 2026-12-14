@@ -81,3 +81,20 @@ Milestones that others wait for:
 - Blockers: none for merge; integration verification is next.
 - Needs from others: G5 to merge `integration` into its worktree and run integration checks.
 - READY FOR MERGE `agent/g5-qa` @`834c0cf`
+
+## 2026-12-14T06:50:00Z G4 WAVE 1 ADMIN & FACULTY PANEL READY
+- Branch and commit: `agent/g4-admin` @`19dbbc2`
+- Done:
+  - Spec & documentation: `docs/specs/admin-ui.md` (13 screens, `admin` vs `faculty` role matrix, server-pagination rules, destructive confirmation + `audit_log` matrix, PDF annotation JSON contract), `docs/LICENCE_NOTES.md` (Frappe LMS reference flows), `docs/coordination/REQUESTS.md` (non-blocking Wave 2 requests to G1 & C2).
+  - Typed contracts mirror, centralized English strings, inline accessible SVGs, and pure store (`apps/admin/src/components/contracts.ts`, `messages.ts`, `icons.tsx`, `panel-store.ts`, `panel-context.tsx`, `role-guard.tsx`, `confirm-modal.tsx`, `pagination-controls.tsx`).
+  - All 13 `(panel)` routes & interactive Wave 1 components (`/` overview, `/courses` Course Builder with drag/button reorder & VdoCipher/PDF placeholders, `/batches`, `/students` server-paginated 120-student demo directory + manual enrolment + confirmation-gated actions, `/exams` quiz/mock/MCQ builder, `/evaluations` interactive SVG PDF annotator saving JSON separately from immutable `storage_path`, `/doubts`, `/announcements`, `/live-classes` with recording attachment, `/coupons`, `/reports`, `/referrals` with Wave 3 AI queue placeholder, `/audit-log`).
+  - 5 new Vitest suites (12 new tests + 2 existing shell navigation tests = 14 tests total) covering faculty assigned-batch isolation, admin-only route guard, student pagination/search slicing, destructive confirmation -> `audit_log` creation, chapter/lecture reorder persistence, and annotation JSON round-trip.
+- Tests run and result:
+  - `pnpm build`: 10/10 tasks passed (`@ca/admin` compiled & statically generated 16/16 routes)
+  - `pnpm lint`: 14/14 tasks passed (strict ESLint, zero `any`, zero `@ts-ignore`)
+  - `pnpm typecheck`: 14/14 tasks passed (`tsc --noEmit`)
+  - `pnpm --filter @ca/admin test`: 6/6 test files passed, 14/14 tests passed
+- Security note (if touching auth, payments, access or student data): Wave 1 role switcher (`Admin` vs `Faculty`) and mock store in `PanelProvider` are UI-only preview scaffolding; Wave 2 must enforce `@ca/auth` session verification, `faculty_batch_assignments` RLS/API filtering, and server-side `audit_log` writes on every destructive action (`student.block`, `device.reset`, `enrollment.revoke`, `enrollment.extend_validity`, `enrollment.manual_create`, deletions). Student mock data uses synthetic names/phones only.
+- Blockers: none
+- Needs from others (also add to REQUESTS.md): G1 to add `@ca/contracts` and `lucide-react` to `apps/admin/package.json` for Wave 2; C2 to publish server endpoints for student management actions & paginated student listing.
+- READY FOR MERGE `agent/g4-admin` @`19dbbc2`
