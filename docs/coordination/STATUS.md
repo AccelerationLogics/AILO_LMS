@@ -81,3 +81,22 @@ Milestones that others wait for:
 - Blockers: none for merge; integration verification is next.
 - Needs from others: G5 to merge `integration` into its worktree and run integration checks.
 - READY FOR MERGE `agent/g5-qa` @`834c0cf`
+
+## 2026-12-14T06:48:05Z G3 WAVE 1 EXAM, ASSIGNMENTS & COMMUNITY UI
+- Branch and commit: `agent/g3-exam-ui` @ `7628670`
+- Done:
+  - Specification `docs/specs/exam-ui.md` covering attempt state machine (`not_started` -> `in_progress` -> `submitted` -> `graded`), server-clock drift sync, 30s offline-queued autosave, mid-test refresh restore, `BroadcastChannel` + `localStorage` single-tab lock, idempotent submit guard, fullscreen/visibility violation handling, and strict no-answer-leak projections.
+  - Pure exam & support helpers (`apps/web/src/components/exam/attempt-engine.ts`, `support-utils.ts`), Wave 1 mirrored contracts (`contracts.ts`), centralized English copy (`messages.ts`), inline accessible SVGs (`icons.tsx`), and typed CA domain mocks (`mock-data.ts`).
+  - Responsive `(exam)` routes: `/exams`, `/exams/[quizId]`, `/exams/[quizId]/results/[attemptId]`, `/exams/[quizId]/leaderboard`, `/assignments`, `/assignments/[assignmentId]`.
+  - Responsive `(support)` routes: `/support`, `/support/doubts`, `/support/announcements`, `/support/notifications`, `/support/live-classes`.
+  - Appended module references to `docs/LICENCE_NOTES.md` and non-blocking `@ca/contracts` + `lucide-react` dependency request to `docs/coordination/REQUESTS.md`.
+- Tests run and result:
+  - `pnpm --filter @ca/web test`: 4/4 test files passed, 27/27 tests passed (`attempt-engine.test.ts` 14, `support-utils.test.ts` 7, `mock-data.test.ts` 3, `middleware.test.ts` 3).
+  - `pnpm typecheck`: 14/14 tasks passed.
+  - `pnpm lint`: 14/14 tasks passed.
+  - `pnpm build`: 10/10 tasks passed (`apps/web` routes built with `/exams/[quizId]` at 6.58 kB route JS).
+- Security note (if touching auth, payments, access or student data):
+  - Active attempt client projections strip `is_correct` and `explanation`; post-close answer review is gated on `show_answers_after_close && attemptClosed`; live class `meet_url` is returned only when `isEnrolled` and `now` is within `[starts_at - 15m, ends_at]`. Wave 1 uses client-side typed mock data; Wave 2 must replace mock calls with C4/C5 server-enforced endpoints so tampered client requests cannot bypass schedule, attempt limits, or scoring.
+- Blockers: none
+- Needs from others (also add to REQUESTS.md): G1 to add `@ca/contracts` and `lucide-react` to `apps/web/package.json` (non-blocking). C4 (`@ca/assessment`) and C5 (`@ca/integrations`) interfaces needed for Wave 2 wiring.
+- READY FOR MERGE agent/g3-exam-ui @7628670
