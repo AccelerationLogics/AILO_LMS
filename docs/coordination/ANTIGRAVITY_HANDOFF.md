@@ -8,6 +8,7 @@ Owner decision: port behaviour only from Frappe LMS into the existing Next.js, T
 - Combined build, lint, typecheck, unit/security tests, six Playwright shell tests, formatting, and the high-severity dependency audit passed on 14 December 2026. The local DB/RLS test remains unverified because Docker is stopped and this session cannot start the installed PostgreSQL service. There is no Git remote configured, so hosted CI has not run.
 - `supabase/migrations/0002_announcements_enrolment_expiry.sql` adds an expiry check for batch announcements, with a focused RLS test. This change still needs a PostgreSQL run.
 - CI keeps the browser suite in its dedicated Playwright job; the quality job runs unit, security and DB tests with a PostgreSQL service.
+- Codex has merged tested domain checkpoints: `@ca/auth.checkAccess`, `@ca/payments.quoteOrder`, `@ca/assessment.gradeAttempt`, and `@ca/integrations.getMeetLink`. These are pure decisions/calculations. They do not authenticate HTTP requests, persist orders/attempts, call providers, or replace UI mocks yet. Read each package README before wiring.
 
 ## Work in this order
 

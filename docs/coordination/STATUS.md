@@ -24,10 +24,10 @@ Milestones that others wait for:
 | C1 schema | 0 | merged | agent/c1-schema | |
 | G1 shell | 0 | merged | agent/g1-shell | |
 | G5 qa | 1 | QA checkpoint merged; DB and flow tests pending | agent/g5-qa | PostgreSQL |
-| C2 auth | 1 | spec checkpoint; server implementation pending | agent/c2-auth | C1 schema additions |
-| C3 payments | 1 | not started | agent/c3-payments | |
-| C4 assessment | 1 | not started | agent/c4-assessment | |
-| C5 integrations | 1 | not started | agent/c5-integrations | |
+| C2 auth | 1 | access decision merged; session/API pending | agent/c2-auth | C1 schema additions |
+| C3 payments | 1 | quote calculation merged; gateway/API pending | agent/c3-payments | |
+| C4 assessment | 1 | grading core merged; attempt/API pending | agent/c4-assessment | |
+| C5 integrations | 1 | Meet access rule merged; routes/providers pending | agent/c5-integrations | |
 | G2 learn-ui | 1 | mock UI merged; server wiring pending | agent/g2-learn-ui | C2/C3 interfaces |
 | G3 exam-ui | 1 | mock UI merged; server wiring pending | agent/g3-exam-ui | C4/C5 interfaces |
 | G4 admin | 1 | mock UI merged; server wiring pending | agent/g4-admin | C2-C5 interfaces |
