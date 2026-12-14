@@ -12,6 +12,9 @@ const FORBIDDEN_SERVER_SECRETS = [
   'VDOCIPHER_API_SECRET',
   'VAPID_PRIVATE_KEY',
   'AI_API_KEY',
+  '@ca/db/service',
+  '@ca/db/service-core',
+  '@ca/db/worker',
 ] as const;
 
 function collectFiles(dir: string, extensions: readonly string[]): string[] {
